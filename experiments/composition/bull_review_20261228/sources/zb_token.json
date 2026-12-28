@@ -1,0 +1,539 @@
+{
+  "result": [
+    {
+      "biographic_references": [],
+      "contributors": {
+        "authors": [
+          {
+            "aliases": [],
+            "checked": "0",
+            "codes": [
+              "milans.kevin-g"
+            ],
+            "name": "Milans, Kevin G."
+          },
+          {
+            "aliases": [],
+            "checked": "0",
+            "codes": [
+              "wigal.michael-c"
+            ],
+            "name": "Wigal, Michael C."
+          }
+        ],
+        "author_references": [],
+        "editors": []
+      },
+      "database": "Zbl",
+      "datestamp": "2020-03-03T13:46:57Z",
+      "document_type": {
+        "code": "j",
+        "description": "journal article"
+      },
+      "editorial_contributions": [
+        {
+          "language": "English",
+          "reviewer": {
+            "author_code": null,
+            "reviewer_id": null,
+            "name": null,
+            "sign": null
+          },
+          "text": "zbMATH Open Web Interface contents unavailable due to conflicting licenses.",
+          "contribution_type": "summary"
+        }
+      ],
+      "id": 7176782,
+      "identifier": "1434.05099",
+      "keywords": [
+        "combinatorial game",
+        "online coloring",
+        "graph coloring"
+      ],
+      "language": {
+        "languages": [
+          "English"
+        ],
+        "addition": [
+          null
+        ]
+      },
+      "license": [],
+      "links": [
+        {
+          "identifier": "10.1007/s00373-019-02125-z",
+          "type": "doi",
+          "url": "https://doi.org/10.1007/s00373-019-02125-z"
+        },
+        {
+          "identifier": "1712.08699",
+          "type": "arxiv",
+          "url": "https://arxiv.org/abs/1712.08699"
+        }
+      ],
+      "msc": [
+        {
+          "code": "05C57",
+          "scheme": "msc2020",
+          "text": "Games on graphs (graph-theoretic aspects)"
+        },
+        {
+          "code": "05C15",
+          "scheme": "msc2020",
+          "text": "Coloring of graphs and hypergraphs"
+        },
+        {
+          "code": "91A43",
+          "scheme": "msc2020",
+          "text": "Games involving graphs"
+        },
+        {
+          "code": "91A46",
+          "scheme": "msc2020",
+          "text": "Combinatorial games"
+        }
+      ],
+      "references": [
+        {
+          "doi": null,
+          "position": "1",
+          "text": "Bartal, Y., Fiat, A., Leonardi, S.: Lower bounds for on-line graph problems with application to on-line circuit and optical routing. In: Proceedings of the Twenty-Eighth Annual ACM Symposium on Theory of Computing, STOC ’96, pp. 531-540. ACM, New York (1996)",
+          "zbmath": {
+            "author_codes": [
+              "leonardi.stefano",
+              "bartal.yair",
+              "fiat.amos"
+            ],
+            "document_id": 1256772,
+            "msc": [
+              "68R10",
+              "05C85"
+            ],
+            "prefix": "Zbl",
+            "series_id": 0,
+            "year": "1996"
+          }
+        },
+        {
+          "doi": "10.1137/S009753979833965X",
+          "position": "2",
+          "text": "Bartal, Y.; Fiat, A.; Leonardi, S., Lower bounds for on-line graph problems with application to on-line circuit and optical routing, SIAM J. Comput., 36, 2, 354-393 (2006)",
+          "zbmath": {
+            "author_codes": [
+              "leonardi.stefano",
+              "bartal.yair",
+              "fiat.amos"
+            ],
+            "document_id": 5149218,
+            "msc": [
+              "68W20",
+              "90B18",
+              "90C35",
+              "05C85"
+            ],
+            "prefix": "Zbl",
+            "series_id": 706,
+            "year": "2006"
+          }
+        },
+        {
+          "doi": "10.1007/s11083-011-9197-1",
+          "position": "3",
+          "text": "Bosek, B.; Felsner, S.; Kloch, K.; Krawczyk, T.; Matecki, G.; Micek, P., On-line chain partitions of orders: a survey, Order, 29, 1, 49-73 (2012)",
+          "zbmath": {
+            "author_codes": [
+              "felsner.stefan",
+              "bosek.bartlomiej",
+              "kloch.kamil",
+              "micek.piotr",
+              "matecki.grzegorz",
+              "krawczyk.tomasz.1"
+            ],
+            "document_id": 6018080,
+            "msc": [
+              "06A07",
+              "68R05",
+              "68W27",
+              "91A05",
+              "91A80"
+            ],
+            "prefix": "Zbl",
+            "series_id": 1034,
+            "year": "2012"
+          }
+        },
+        {
+          "doi": "10.1007/s00224-007-9085-7",
+          "position": "4",
+          "text": "Chan, Tm; Zarrabi-Zadeh, H., A randomized algorithm for online unit clustering, Theory Comput. Syst., 45, 3, 486-496 (2009)",
+          "zbmath": {
+            "author_codes": [
+              "zarrabi-zadeh.hamid",
+              "chan.timothy-m-y"
+            ],
+            "document_id": 5601525,
+            "msc": [
+              "68W20",
+              "68W27"
+            ],
+            "prefix": "Zbl",
+            "series_id": 2291,
+            "year": "2009"
+          }
+        },
+        {
+          "doi": "10.4007/annals.2006.164.51",
+          "position": "5",
+          "text": "Chudnovsky, M.; Robertson, N.; Seymour, P.; Thomas, R., The strong perfect graph theorem, Ann. Math. (2), 164, 1, 51-229 (2006)",
+          "zbmath": {
+            "author_codes": [
+              "seymour.paul-d",
+              "chudnovsky.maria",
+              "robertson.neil",
+              "thomas.robin"
+            ],
+            "document_id": 5081753,
+            "msc": [
+              "05C17"
+            ],
+            "prefix": "Zbl",
+            "series_id": 2531,
+            "year": "2006"
+          }
+        },
+        {
+          "doi": "10.1016/0166-218X(81)90013-5",
+          "position": "6",
+          "text": "Corneil, Dg; Lerchs, H.; Stewart Burlingham, L., Complement reducible graphs, Discrete Appl. Math., 3, 3, 163-174 (1981)",
+          "zbmath": {
+            "author_codes": [
+              "corneil.derek-gordon",
+              "stewart-burlingham.l",
+              "lerchs.h"
+            ],
+            "document_id": 3724504,
+            "msc": [
+              "05C75",
+              "05C05"
+            ],
+            "prefix": "Zbl",
+            "series_id": 68,
+            "year": "1981"
+          }
+        },
+        {
+          "doi": "10.1016/j.tcs.2013.07.008",
+          "position": "7",
+          "text": "Ehmsen, Mr; Larsen, Ks, Better bounds on online unit clustering, Theor. Comput. Sci., 500, Supplement C, 1-24 (2013)",
+          "zbmath": {
+            "author_codes": [
+              "larsen.kim-skak",
+              "ehmsen.martin-r"
+            ],
+            "document_id": 6239685,
+            "msc": [
+              "68W27",
+              "62H30",
+              "68W40"
+            ],
+            "prefix": "Zbl",
+            "series_id": 735,
+            "year": "2013"
+          }
+        },
+        {
+          "doi": null,
+          "position": "8",
+          "text": "Epstein, L.; Levy, M.; Caires, L.; Italiano, Gf; Monteiro, L.; Palamidessi, C.; Yung, M., Online interval coloring and variants, Automata, Languages and Programming, 602-613 (2005), Berlin: Springer, Berlin",
+          "zbmath": {
+            "author_codes": [
+              "epstein.leah",
+              "levy.meital"
+            ],
+            "document_id": 2245784,
+            "msc": [
+              "68R10",
+              "05C15",
+              "05C85",
+              "68Q17"
+            ],
+            "prefix": "Zbl",
+            "series_id": 0,
+            "year": "2005"
+          }
+        },
+        {
+          "doi": "10.1145/1868237.1868245",
+          "position": "9",
+          "text": "Epstein, L.; Van Stee, R., On the online unit clustering problem, ACM Trans. Algorithms, 7, 1, 7:1-7:18 (2010)",
+          "zbmath": {
+            "author_codes": [
+              "van-stee.rob",
+              "epstein.leah"
+            ],
+            "document_id": 6341865,
+            "msc": [
+              "68W27",
+              "68W05",
+              "68Q17"
+            ],
+            "prefix": "Zbl",
+            "series_id": 7104,
+            "year": "2010"
+          }
+        },
+        {
+          "doi": null,
+          "position": "10",
+          "text": "Halldórsson, M.M.: Online coloring known graphs. Electron. J. Combin. 7, Research Paper 7, 9 (2000)",
+          "zbmath": {
+            "author_codes": [
+              "halldorsson.magnus-m"
+            ],
+            "document_id": 1413183,
+            "msc": [
+              "05C15",
+              "68W25"
+            ],
+            "prefix": "Zbl",
+            "series_id": 2064,
+            "year": "2000"
+          }
+        },
+        {
+          "doi": "10.1016/0304-3975(94)90157-0",
+          "position": "11",
+          "text": "Halldórsson, Mm; Szegedy, M., Lower bounds for on-line graph coloring, Theor. Comput. Sci., 130, 1, 163-174 (1994)",
+          "zbmath": {
+            "author_codes": [
+              "szegedy.mario",
+              "halldorsson.magnus-m"
+            ],
+            "document_id": 626297,
+            "msc": [
+              "68R10",
+              "68Q25",
+              "05C15"
+            ],
+            "prefix": "Zbl",
+            "series_id": 735,
+            "year": "1994"
+          }
+        },
+        {
+          "doi": "10.1016/j.disc.2006.05.021",
+          "position": "12",
+          "text": "Hougardy, S., Classes of perfect graphs, Discrete Math., 306, 19-20, 2529-2571 (2006)",
+          "zbmath": {
+            "author_codes": [
+              "hougardy.stefan"
+            ],
+            "document_id": 5068511,
+            "msc": [
+              "05C17"
+            ],
+            "prefix": "Zbl",
+            "series_id": 69,
+            "year": "2006"
+          }
+        },
+        {
+          "doi": "10.1137/16M1097821",
+          "position": "13",
+          "text": "Junosza-Szaniawski, K.; Rzążewski, P.; Sokół, J.; Węsek, K., Online coloring and \\(L(2,1)\\)-labeling of unit disk intersection graphs, SIAM J. Discrete Math., 32, 2, 1335-1350 (2018)",
+          "zbmath": {
+            "author_codes": [
+              "wesek.krzysztof",
+              "rzazewski.pawel",
+              "junosza-szaniawski.konstanty",
+              "sokol.joanna"
+            ],
+            "document_id": 6890187,
+            "msc": [
+              "68W27",
+              "05C15",
+              "05C62",
+              "05C78",
+              "05C85"
+            ],
+            "prefix": "Zbl",
+            "series_id": 1220,
+            "year": "2018"
+          }
+        },
+        {
+          "doi": "10.1016/j.tcs.2015.06.055",
+          "position": "14",
+          "text": "Kawahara, J.; Kobayashi, Km, An improved lower bound for one-dimensional online unit clustering, Theor. Comput. Sci., 600, Supplement C, 171-173 (2015)",
+          "zbmath": {
+            "author_codes": [
+              "kobayashi.koji-m",
+              "kawahara.jun"
+            ],
+            "document_id": 6482890,
+            "msc": [
+              "68W27",
+              "68Q17"
+            ],
+            "prefix": "Zbl",
+            "series_id": 735,
+            "year": "2015"
+          }
+        },
+        {
+          "doi": "10.1007/BF02780324",
+          "position": "15",
+          "text": "Kierstead, Ha, On-line coloring \\(k\\)-colorable graphs, Isr. J. Math., 105, 1, 93-104 (1998)",
+          "zbmath": {
+            "author_codes": [
+              "kierstead.henry-a"
+            ],
+            "document_id": 1195643,
+            "msc": [
+              "05C15"
+            ],
+            "prefix": "Zbl",
+            "series_id": 115,
+            "year": "1998"
+          }
+        },
+        {
+          "doi": null,
+          "position": "16",
+          "text": "Kierstead, Ha; Fiat, A.; Woeginger, Gj, Coloring graphs on-line, Online Algorithms: The State of the Art, 281-305 (1998), Berlin: Springer, Berlin",
+          "zbmath": {
+            "author_codes": [
+              "woeginger.gerhard-j",
+              "fiat.amos"
+            ],
+            "document_id": 5654299,
+            "msc": [
+              "68-06",
+              "68W27",
+              "68W40"
+            ],
+            "prefix": "Zbl",
+            "series_id": 4014,
+            "year": "1998"
+          }
+        },
+        {
+          "doi": null,
+          "position": "17",
+          "text": "Lovász, L.; Saks, M.; Trotter, Wt, An on-line graph coloring algorithm with sublinear performance ratio, Discrete Math., 75, 1-3, 319-325 (1989)",
+          "zbmath": {
+            "author_codes": [
+              "lovasz.laszlo",
+              "trotter.william-t-jun",
+              "saks.michael-e"
+            ],
+            "document_id": 4112619,
+            "msc": [
+              "05C15",
+              "68R10"
+            ],
+            "prefix": "Zbl",
+            "series_id": 69,
+            "year": "1989"
+          }
+        },
+        {
+          "doi": "10.1002/1097-0037(200009)36:2<114::AID-NET6>3.0.CO;2-G",
+          "position": "18",
+          "text": "Mcdiarmid, C.; Reed, B., Channel assignment and weighted coloring, Networks, 36, 2, 114-117 (2000)",
+          "zbmath": {
+            "author_codes": [
+              "reed.bruce-a",
+              "mcdiarmid.colin"
+            ],
+            "document_id": 1538539,
+            "msc": [
+              "90C35",
+              "05C85",
+              "05C15"
+            ],
+            "prefix": "Zbl",
+            "series_id": 603,
+            "year": "2000"
+          }
+        },
+        {
+          "doi": "10.1016/0095-8956(76)90010-1",
+          "position": "19",
+          "text": "Stahl, S., n-tuple colorings and associated graphs, J. Combin. Theory Ser. B, 20, 2, 185-203 (1976)",
+          "zbmath": {
+            "author_codes": [
+              "stahl.saul"
+            ],
+            "document_id": 3458656,
+            "msc": [
+              "05C15"
+            ],
+            "prefix": "Zbl",
+            "series_id": 480,
+            "year": "1976"
+          }
+        }
+      ],
+      "source": {
+        "book": [],
+        "pages": "153-165",
+        "series": [
+          {
+            "acronym": null,
+            "issn": [
+              {
+                "number": "0911-0119",
+                "type": "print"
+              },
+              {
+                "number": "1435-5914",
+                "type": "electronic"
+              }
+            ],
+            "issue": "1",
+            "issue_id": 447345,
+            "parallel_title": null,
+            "part": null,
+            "publisher": "Springer Japan, Tokyo",
+            "series_id": 1070,
+            "short_title": "Graphs Comb.",
+            "title": "Graphs and Combinatorics",
+            "volume": "36",
+            "year": "2020"
+          }
+        ],
+        "source": "Graphs Comb. 36, No. 1, 153-165 (2020)."
+      },
+      "states": [
+        [
+          "o",
+          "has open version"
+        ],
+        [
+          "r",
+          "item has references"
+        ]
+      ],
+      "title": {
+        "addition": null,
+        "original": null,
+        "subtitle": null,
+        "title": "Online coloring a token graph"
+      },
+      "year": "2020",
+      "zbmath_url": "https://zbmath.org/7176782"
+    }
+  ],
+  "status": {
+    "execution": "successful request",
+    "execution_bool": true,
+    "internal_code": "ok",
+    "last_id": null,
+    "nr_total_results": 1,
+    "nr_request_results": 1,
+    "query_execution_time_in_seconds": 0.11182212829589844,
+    "status_code": 200,
+    "time_stamp": "2026-12-28T12:37:36Z"
+  }
+}

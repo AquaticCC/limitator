@@ -1,0 +1,649 @@
+[
+  {
+    "group": "model",
+    "requests": [
+      {
+        "type": "open",
+        "ref_id": "https://arxiv.org/pdf/1712.08699",
+        "lineno": 84
+      },
+      {
+        "type": "open",
+        "ref_id": "https://arxiv.org/pdf/1712.08699",
+        "lineno": 537
+      },
+      {
+        "type": "open",
+        "ref_id": "https://arxiv.org/pdf/1712.08699",
+        "lineno": 687
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 3
+  },
+  {
+    "group": "scholar",
+    "requests": [
+      {
+        "type": "literature_search_query",
+        "q": "\"Milans\" \"Wigal\" \"Online coloring a token graph\" bull graph online multicoloring title online coloring blowups"
+      },
+      {
+        "type": "literature_search_query",
+        "q": "\"bull graph\" online multicoloring asymptotic online-perfect token coloring"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 19
+  },
+  {
+    "group": "bib",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"Online Coloring a Token Graph\" Wigal bull graph algorithm citing -site:arxiv.org -site:milans.us -site:kmilans.com"
+      },
+      {
+        "type": "search_query",
+        "q": "\"Online coloring a token graph\" \"Milans\" \"Wigal\"  -site:arxiv.org -site:milans.us -site:kmilans.com filetype:pdf"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 10
+  },
+  {
+    "group": "author",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "Michael Wigal publications \"Online\" Milans \"coloring\" bull blowups of a graph"
+      },
+      {
+        "type": "search_query",
+        "q": "Kevin Milans papers token graph open problems coloring games \"bull\" results"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 10
+  },
+  {
+    "group": "multi",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"bull graph\" \"online multicoloring\" graph competitive ratio"
+      },
+      {
+        "type": "search_query",
+        "q": "\"bull\" \"online multicoloring\" graph cellular networks static frequency allocation 7/6 known demand problem"
+      },
+      {
+        "type": "search_query",
+        "q": "\"on-line multicoloring\" \"bull\" graph frequency assignment 7/6"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 8
+  },
+  {
+    "group": "edge",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online edge coloring\" \"7/6\" multigraph tree fixed known graph capacity"
+      },
+      {
+        "type": "search_query",
+        "q": "online edge coloring multigraph graph \"maximum degree\" known trees online edge multicoloring stars path \"7/6\""
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 13
+  },
+  {
+    "group": "blow",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online coloring\" \"blowups\" known graph competitive ratio w bull token \"7/6\""
+      },
+      {
+        "type": "search_query",
+        "q": "\"online-perfect\" \"bull\" coloring algorithm wigal known graph online χ token graph"
+      },
+      {
+        "type": "search_query",
+        "q": "\"online coloring\" \"bull graph\" \"token\" after:2020-02-01 math arxiv conjecture solution"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 9
+  },
+  {
+    "group": "ratio",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online\" \"7/6\" \"frequency allocation\" cellular networks paths upper bound competitive coloring bandwidth 7/6"
+      },
+      {
+        "type": "search_query",
+        "q": "\"7/6\" \"online\" \"multi-coloring\" competitive ratio advice bipartite frequency assignment graphs competitive"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 9
+  },
+  {
+    "group": "known",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"bull graph\" \"7/6\" online coloring lower bound Milans graph resolved new results"
+      },
+      {
+        "type": "search_query",
+        "q": "\"bull graph\" online edge coloring token minimum number colors \"Milans\" integer values w graph  upper bound after:2020-02-01"
+      },
+      {
+        "type": "search_query",
+        "q": "\"token coloring\" Milans graph blowups online chromatic number coloring problem solved open conjecture developments"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 11
+  },
+  {
+    "group": "pages",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"bull\" online coloring frequency assignment \"competitive\" graphs interval multicoloring \"known graph\" construction"
+      },
+      {
+        "type": "search_query",
+        "q": "online coloring fixed graph dynamic static multicoloring known graph optimal algorithm exact competitive ratio bipartite paths 3/2 graph classes"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 18
+  },
+  {
+    "group": "paths",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "online multicoloring paths \"optimum\" advice frequency allocation known bipartite multicoloring paths colors algorithm bandwidth OPT Favrholdt"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 10
+  },
+  {
+    "group": "network",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online\" \"frequency allocation\" cellular networks known optimum bipartite path competitive ratio graph color data advice upper lower"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 19
+  },
+  {
+    "group": "color",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online\" \"multicoloring\" L(2,1) Junosza-Szaniawski disk graphs token multicoloring online known graph model"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 10
+  },
+  {
+    "group": "line",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online edge coloring\" \"multigraphs\" known maximum degree of trees fixed vertex set algorithm asymptotic 2025 lower upper Greedy parallel edges"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 18
+  },
+  {
+    "group": "tree",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online edge coloring\" multigraphs trees algorithms lower bound deterministic maximum degree trees known upper bound bipartite adversarial model edge-coloring"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 21
+  },
+  {
+    "group": "star",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "multicoloring \"known\" offline optimal \"frequency allocation\" advice online call control static chromatic number graphs known graph online multicolouring"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 12
+  },
+  {
+    "group": "altern",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online coloring\" \"bull\" \"known graph\" online-perfect Wigal C5+ f(w,G) multicoloring after:2019-01-01"
+      },
+      {
+        "type": "search_query",
+        "q": "\"Wigal\" \"bull graph\"  online blow-up  token graph C5+ university thesis conjecture citation"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 4
+  },
+  {
+    "group": "mandarin",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "牛图 在线 多重着色 令牌 图 着色 已知图 Milans Wigal 图论 竞争比 频率分配"
+      },
+      {
+        "type": "search_query",
+        "q": "\"在线着色\" \"牛图\" 图 颜色 多重 7/6"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 13
+  },
+  {
+    "group": "advice",
+    "requests": [
+      {
+        "type": "find",
+        "ref_id": "https://arxiv.org/pdf/1409.1722",
+        "pattern": "3-colorable"
+      },
+      {
+        "type": "find",
+        "ref_id": "https://arxiv.org/pdf/1409.1722",
+        "pattern": "OPT"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 2
+  },
+  {
+    "group": "edgeorig",
+    "requests": [
+      {
+        "type": "open",
+        "ref_id": "https://arxiv.org/abs/1904.09222"
+      },
+      {
+        "type": "open",
+        "ref_id": "https://arxiv.org/abs/2402.18339"
+      },
+      {
+        "type": "open",
+        "ref_id": "https://arxiv.org/abs/2408.03661"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 3
+  },
+  {
+    "group": "incr",
+    "requests": [
+      {
+        "type": "open",
+        "ref_id": "https://iuuk.mff.cuni.cz/~sgall/ps/bipartite.pdf",
+        "lineno": 44
+      },
+      {
+        "type": "open",
+        "ref_id": "https://i.cs.hku.hk/~chin/paper/spaa07-zhang.pdf",
+        "lineno": 23
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 2
+  },
+  {
+    "group": "off",
+    "requests": [
+      {
+        "type": "open",
+        "ref_id": "https://link.springer.com/article/10.1007/s00373-019-02125-z"
+      },
+      {
+        "type": "open",
+        "ref_id": "https://dblp.org/rec/journals/gc/MilansW20"
+      },
+      {
+        "type": "open",
+        "ref_id": "https://api.openalex.org/works/W2778253600"
+      },
+      {
+        "type": "open",
+        "ref_id": "https://api.crossref.org/works/10.1007/s00373-019-02125-z"
+      }
+    ],
+    "received_results": "partial or failed",
+    "results_with_url_heading": 0
+  },
+  {
+    "group": "cp",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "online edge coloring \"multigraphs\" parallel edges adversarial arrivals 2026 tree bounded multiplicity bipartite max degree recent online coloring multigraphs near optimal arxiv"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 17
+  },
+  {
+    "group": "cs",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online multi-coloring\" graph known optimum advice 3-colorable graphs tight bound competitive ratio online optimum odd 1.33 path 2015 2020 2025"
+      },
+      {
+        "type": "search_query",
+        "q": "\"frequency allocation\" \"known\" triangle interval graphs \"incremental\" competitive ratio online 3-colorable perfect graphs optimal"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 16
+  },
+  {
+    "group": "edgecheck",
+    "requests": [
+      {
+        "type": "find",
+        "ref_id": "https://arxiv.org/pdf/2402.18339",
+        "pattern": "multigraph"
+      },
+      {
+        "type": "find",
+        "ref_id": "https://arxiv.org/pdf/2402.18339",
+        "pattern": "simple graph"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 2
+  },
+  {
+    "group": "more",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"bull graph\" \"online\" multicoloring  clique expansion interval coloring  \"online-perfect\"  chromatic number known Wigal open research 2025"
+      },
+      {
+        "type": "search_query",
+        "q": "site:arxiv.org \"token model\" \"Wigal\" coloring graph game graph online Milans 2024 2025 after:2018-01-01"
+      },
+      {
+        "type": "search_query",
+        "q": "\"online coloring a token graph\" -Milans thesis online coloring known graphs \"coloring\" graph theory after:2019-12-01"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 18
+  },
+  {
+    "group": "plaintitle",
+    "requests": [
+      {
+        "type": "literature_search_query",
+        "q": "\"Online coloring a token graph\""
+      },
+      {
+        "type": "literature_search_query",
+        "q": "\"Milans and Wigal\" online coloring blow-ups token placement \"bull\" Spoiler asymptotics"
+      },
+      {
+        "type": "literature_search_query",
+        "q": "\"bull\" \"frequency allocation\" competitive ratio incremental cellular graph online multi coloring \"known\""
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 35
+  },
+  {
+    "group": "biblio",
+    "requests": [
+      {
+        "type": "open",
+        "ref_id": "https://sites.google.com/view/mwigal/home"
+      },
+      {
+        "type": "open",
+        "ref_id": "https://milans.us/research/"
+      },
+      {
+        "type": "open",
+        "ref_id": "https://dblp.org/pid/256/7422.html"
+      },
+      {
+        "type": "open",
+        "ref_id": "https://zbmath.org/1434.05099"
+      }
+    ],
+    "received_results": "partial or failed",
+    "results_with_url_heading": 3
+  },
+  {
+    "group": "jtitle",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"Online coloring\" \"bull graph\" frequency assignment \"7/6\" active Milans token coloring graph site:edu OR site:ac.uk OR site:arxiv.org"
+      },
+      {
+        "type": "search_query",
+        "q": "\"Online coloring a token graph\" Wigal Milans published \"graphs\" citations known graph references site:edu OR site:de OR site:org"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 7
+  },
+  {
+    "group": "incremental",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"incremental frequency allocation\" \"offline optimum\" graph cliques lower bounds online known opt graphs frequency reuse odd cycle 3 colorable"
+      },
+      {
+        "type": "search_query",
+        "q": "\"online frequency allocation\" \"known\" optimum multicoloring chordal graph triangle hexagonal offline demand optimal numbers"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 14
+  },
+  {
+    "group": "zb",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "site:zbmath.org zbmath api \"references\" search field \"rf:\" citation key reference search query syntax cited by id ref:"
+      },
+      {
+        "type": "search_query",
+        "q": "site:zbmath.org zbMATH search \"ref:\" references cited by \"reference\" syntax command query"
+      }
+    ],
+    "received_results": "empty",
+    "results_with_url_heading": 0
+  },
+  {
+    "group": "stud",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online coloring blowups\" \"Wigal\" thesis West Virginia University online perfect graphs color graph coloring game undergraduate research Milans 2017 Wigal research"
+      },
+      {
+        "type": "search_query",
+        "q": "\"Online coloring a token graph\" \"thesis\" Wigal Milans coloring tokens open problem -milans.us known graph competitive ratio"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 10
+  },
+  {
+    "group": "cit",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"10.1007/s00373-019-02125-z\" \"Online\" citations reference graph combin token erratum corrigendum site:springer.com OR site:researchgate.net OR site:zbmath.org"
+      },
+      {
+        "type": "search_query",
+        "q": "\"Milans\" \"Wigal\" \"Online coloring a token graph\" Graphs Combin. 36 153 corrections erratum universal lower bound online colouring new state 2026"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 14
+  },
+  {
+    "group": "oedge",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online edge coloring of multigraphs\" online max degree parallel edges multiplicity adversarial \"multigraphs\" online coloring multigraphs bipartite edge arrival max degree bounded"
+      },
+      {
+        "type": "search_query",
+        "q": "\"online edge coloring\" \"parallel edges\" deterministic lower bounds bipartite tree multigraphs repetitions \"7/6\"  graph"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 17
+  },
+  {
+    "group": "upper",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online coloring\" \"blow-ups\" chromatic number blowups fixed graphs online multicoloring Wigal Milans arxiv \"chain\" online-perfect 2026"
+      },
+      {
+        "type": "search_query",
+        "q": "deterministic online multicoloring fixed graph with known clique number weighted chromatic number online multicolouring graphs demand frequency allocation lower bounds cellular networks advice paths triangle"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 20
+  },
+  {
+    "group": "sources",
+    "requests": [
+      {
+        "type": "open",
+        "ref_id": "https://arxiv.org/abs/1409.1722"
+      },
+      {
+        "type": "open",
+        "ref_id": "https://arxiv.org/abs/1712.08699"
+      },
+      {
+        "type": "open",
+        "ref_id": "https://milans.us/research/colorgame/colorgame-p.pdf",
+        "lineno": 10
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 3
+  },
+  {
+    "group": "incrdoi",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "Chrobak Jez Sgall better bounds incremental frequency allocation bipartite graphs 2012 DOI pages authors"
+      },
+      {
+        "type": "search_query",
+        "q": "\"Online multi-coloring with advice\" Christ Favrholdt Larsen journal DOI"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 21
+  },
+  {
+    "group": "xproof",
+    "requests": [
+      {
+        "type": "open",
+        "ref_id": "https://arxiv.org/pdf/1712.08699",
+        "lineno": 553
+      },
+      {
+        "type": "open",
+        "ref_id": "https://milans.us/research/colorgame/colorgame.pdf",
+        "lineno": 561
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 2
+  },
+  {
+    "group": "fixed",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"online multicoloring\" \"known\" graph OPT competitive ratio cliques chordal graphs hexagonal multi-coloring request vertices frequency \"advice\" path"
+      },
+      {
+        "type": "search_query",
+        "q": "\"online coloring\" fixed host graph known clique \"multicoloring\" online token-weighted graph max weight OPT line graph of tree competitive graph \"bull graph\""
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 6
+  },
+  {
+    "group": "poly",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "online vertex multicoloring weighted graph interval graph frequency assignment competitive ratio online known optimum on paths 3-colorable lower bound incremental chromatic \"bull\" 7/6"
+      },
+      {
+        "type": "search_query",
+        "q": "\"frequency assignment\" or \"multicoloring\"  \"bull graph\" network competitive online algorithms channel assignment interval requests graph known demand w"
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 10
+  },
+  {
+    "group": "claw",
+    "requests": [
+      {
+        "type": "search_query",
+        "q": "\"bull\" \"token graph\" Milans Wigal  game arxiv \"online-perfect\" graphs five vertices generalization 2026 results \"Spoiler\" "
+      },
+      {
+        "type": "search_query",
+        "q": "\"bull\" \"online-perfect\" graphs \"online coloring\" minimally competitive on-line coloring triangular graphs \"Wigal\""
+      }
+    ],
+    "received_results": "results",
+    "results_with_url_heading": 3
+  }
+]

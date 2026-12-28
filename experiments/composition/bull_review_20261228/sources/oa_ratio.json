@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 0,
+    "db_response_time_ms": 445,
+    "page": 1,
+    "per_page": 100,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with ((stemmed \"7/6\" OR stemmed \"Milans\" OR stemmed \"bull\") AND (stemmed \"incremental frequency allocation\" OR stemmed \"online multicoloring\")) in the title, abstract, or full text",
+      "x_new_oql": "get works with ((stemmed \"7/6\" OR stemmed \"Milans\" OR stemmed \"bull\") AND (stemmed \"incremental frequency allocation\" OR stemmed \"online multicoloring\")) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "join": "or",
+            "filters": [
+              {
+                "column_id": "fulltext.search",
+                "value": "\"7/6\"",
+                "operator": "has"
+              },
+              {
+                "column_id": "fulltext.search",
+                "value": "\"Milans\"",
+                "operator": "has"
+              },
+              {
+                "column_id": "fulltext.search",
+                "value": "\"bull\"",
+                "operator": "has"
+              }
+            ]
+          },
+          {
+            "join": "or",
+            "filters": [
+              {
+                "column_id": "fulltext.search",
+                "value": "\"incremental frequency allocation\"",
+                "operator": "has"
+              },
+              {
+                "column_id": "fulltext.search",
+                "value": "\"online multicoloring\"",
+                "operator": "has"
+              }
+            ]
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:%227%2F6%22|%22Milans%22|%22bull%22,fulltext.search:%22incremental frequency allocation%22|%22online multicoloring%22&per_page=100",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [],
+  "group_by": []
+}

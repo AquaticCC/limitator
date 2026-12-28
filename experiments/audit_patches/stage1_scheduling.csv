@@ -1,0 +1,9 @@
+N,sorted_states_free,classes_free,formula_free,sorted_states_fill,classes_fill,formula_fill,bits_free,bits_fill
+1,4,4,4,4,4,4,2,2
+2,10,9,9,7,7,7,4,3
+3,20,16,16,10,10,10,4,4
+4,35,25,25,13,13,13,5,4
+5,56,36,36,16,16,16,6,4
+6,84,49,49,19,19,19,6,5
+7,120,64,64,22,22,22,6,5
+8,165,81,81,25,25,25,7,5

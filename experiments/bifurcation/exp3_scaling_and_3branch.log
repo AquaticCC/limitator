@@ -1,0 +1,5 @@
+Scaling n= 32 (gamma= 200): P0=0.4011, P1=0.5532, P2=1.4179 | Regime1:ok=True,reuse=94.5% | Regime2:ok=True,reuse=91.8% | Regime3:ok=True,reuse=94.0%
+Scaling n= 64 (gamma= 400): P0=0.4053, P1=0.5528, P2=1.3992 | Regime1:ok=True,reuse=94.2% | Regime2:ok=True,reuse=91.2% | Regime3:ok=True,reuse=93.8%
+Scaling n=128 (gamma= 800): P0=0.4073, P1=0.5512, P2=1.3869 | Regime1:ok=True,reuse=94.2% | Regime2:ok=True,reuse=91.5% | Regime3:ok=True,reuse=93.8%
+Scaling n=256 (gamma=1600): P0=0.4095, P1=0.5492, P2=1.3799 | Regime1:ok=True,reuse=94.2% | Regime2:ok=True,reuse=91.5% | Regime3:ok=True,reuse=93.8%
+64-DOF 3-branch 1-bit cover verified (m=2 < 3 branches): [('left_far', 'bit=0', 'F2=0.113', 'reuse=94.8%'), ('center_mild', 'bit=0', 'F2=0.265', 'reuse=94.5%'), ('right_far', 'bit=1', 'F2=0.071', 'reuse=93.8%')]

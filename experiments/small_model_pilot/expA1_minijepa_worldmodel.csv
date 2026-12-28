@@ -1,0 +1,10 @@
+n_train,method,n_params,obs_dim,test_ok_rate,acc_mean,bal_acc_mean,bal_acc_std,false_safe_mean,f2_mae_mean
+30,Passive-HandOnly-JEPA,1122,1,0.44,0.63,0.6404,0.0126,0.4464,0.4339
+30,Passive-Full64-JEPA,3170,65,0.44,0.77,0.7695,0.0435,0.2262,0.3072
+30,Active-Limitator-JEPA,1154,2,0.76,0.92,0.8618,0.0054,0.25,0.0941
+80,Passive-HandOnly-JEPA,1122,1,0.44,0.6467,0.6383,0.0119,0.2917,0.4368
+80,Passive-Full64-JEPA,3170,65,0.44,0.9033,0.9015,0.0131,0.0833,0.1394
+80,Active-Limitator-JEPA,1154,2,0.76,0.9633,0.9284,0.0129,0.1389,0.0355
+160,Passive-HandOnly-JEPA,1122,1,0.44,0.6467,0.6415,0.0049,0.3155,0.4201
+160,Passive-Full64-JEPA,3170,65,0.44,0.9733,0.9721,0.0122,0.0179,0.1094
+160,Active-Limitator-JEPA,1154,2,0.76,0.9733,0.9587,0.0196,0.0694,0.0395

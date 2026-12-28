@@ -1,0 +1,15 @@
+duplicated constraints and features [7, 7] cost difference 1.5409895581797173e-13
+64 1 240 completed
+64 2 480 completed
+64 4 720 completed
+64 8 960 completed
+32 1 1032 completed
+32 2 1104 completed
+32 4 1176 completed
+32 8 1248 completed
+128 1 1320 completed
+128 2 1392 completed
+128 4 1464 completed
+128 8 1536 completed
+max cost difference, gap, violation, gram difference
+8.850697952311748e-12 5.660316659827913e-11 1.6976697825299425e-13 1.2434497875801753e-14

@@ -1,0 +1,21 @@
+2026-12-28T20:30:59.049921+08:00	openalex	saved	https://api.openalex.org/works/https://doi.org/10.1007/s00373-019-02125-z
+2026-12-28T20:31:00.003362+08:00	openalex_citations	OK	https://api.openalex.org/works?filter=cites:W2778253600&per_page=200
+2026-12-28T20:31:00.565823+08:00	crossref	OK	https://api.crossref.org/works/10.1007/s00373-019-02125-z
+2026-12-28T20:31:00.988664+08:00	opencitations	OK	https://api.opencitations.net/index/v2/citations/doi:10.1007/s00373-019-02125-z
+2026-12-28T20:31:00.989066+08:00	s2_doi	OK	https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/s00373-019-02125-z?fields=title,year,externalIds,citationCount,citations.title,citations.year,citations.externalIds
+2026-12-28T20:31:03.709323+08:00	s2_arxiv	HTTP Error 429: 	https://api.semanticscholar.org/graph/v1/paper/ARXIV:1712.08699?fields=title,year,externalIds,citationCount,citations.title,citations.year,citations.externalIds
+2026-12-28T20:31:03.933014+08:00	opencitations_arxiv	OK	https://api.opencitations.net/index/v2/citations/doi:10.48550/arxiv.1712.08699
+2026-12-28T20:31:03.933141+08:00	datacite	OK	https://api.datacite.org/dois/10.48550/arxiv.1712.08699
+2026-12-28T20:31:03.933172+08:00	openalex_title	OK	https://api.openalex.org/works?filter=title.search:Online%20Coloring%20a%20Token%20Graph&select=id,doi,title,publication_year,cited_by_count&per_page=100
+2026-12-28T20:33:09.793150+08:00	s2_arxiv	HTTP Error 429: 	https://api.semanticscholar.org/graph/v1/paper/ARXIV:1712.08699?fields=title,year,externalIds,citationCount,citations.title,citations.year,citations.externalIds
+2026-12-28T20:33:20.235848+08:00	zbmath	OK	https://api.zbmath.org/v1/document/_search?search_string=doi%3A10.1007/s00373-019-02125-z
+2026-12-28T20:33:22.594044+08:00	oa_ball	OK	https://api.openalex.org/works?search=%22bull%20graph%22%20AND%20%28%22online%20coloring%22%20OR%20%22online%20multicoloring%22%20OR%20%22online%20colouring%22%29&select=id,title,doi,publication_year&per_page=100
+2026-12-28T20:33:24.237149+08:00	oa_game	OK	https://api.openalex.org/works?search=%22token%20graph%22%20AND%20%28%22online-perfect%22%20OR%20%22online%20coloring%22%20OR%20%22online%20colouring%22%29&select=id,title,doi,publication_year&per_page=100
+2026-12-28T20:33:25.545250+08:00	oa_graph	OK	https://api.openalex.org/works?search=%22online%20coloring%20a%20token%20graph%22&select=id,title,doi,publication_year&per_page=100
+2026-12-28T20:33:26.889245+08:00	oa_blow	OK	https://api.openalex.org/works?search=%22online%20coloring%22%20AND%20%28%22blowups%22%20OR%20%22blow-ups%22%29%20AND%20%28%22Wigal%22%20OR%20%22Milans%22%29&select=id,title,doi,publication_year&per_page=100
+2026-12-28T20:33:29.496101+08:00	oa_ratio	OK	https://api.openalex.org/works?search=%28%22online%20multicoloring%22%20OR%20%22incremental%20frequency%20allocation%22%29%20AND%20%28%22bull%22%20OR%20%22Milans%22%20OR%20%227%2F6%22%29&select=id,title,doi,publication_year&per_page=100
+2026-12-28T20:33:30.903447+08:00	oa_name	OK	https://api.openalex.org/works?search=%22Wigal%22%20AND%20%22token%20graph%22%20AND%20%22Milans%22&select=id,title,doi,publication_year&per_page=100
+2026-12-28T20:37:35.221312+08:00	zb_bull	HTTP Error 404: Not Found	https://api.zbmath.org/v1/document/_search?search_string=%22bull%20graph%22%20%26%20%22online%20coloring%22&results_per_page=20
+2026-12-28T20:37:37.424622+08:00	zb_token	OK	https://api.zbmath.org/v1/document/_search?search_string=%22token%20graph%22%20%26%20%22online%20coloring%22&results_per_page=20
+2026-12-28T20:37:38.674878+08:00	zb_cite	HTTP Error 404: Not Found	https://api.zbmath.org/v1/document/_search?search_string=rf%3A1434.05099&results_per_page=20
+2026-12-28T20:37:40.055683+08:00	zb_mult	HTTP Error 404: Not Found	https://api.zbmath.org/v1/document/_search?search_string=%22online%20multicoloring%22%20%26%20%22bull%22&results_per_page=20

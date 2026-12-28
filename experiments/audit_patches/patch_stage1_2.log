@@ -1,0 +1,4 @@
+Stage 1 verified: N=1..8 classes match (N+1)^2 and 3N+1; N=6 sequences=1871, fill_ok=1871, maxfree_fail=1361; size-4 counterexample={'seq_44_offline': True, 'seq_6_offline': True, 'same_fails_44': True, 'split_fails_6': True, 'advance_1bit_resolves': True, 'migrate_1item_resolves': True}
+Stage 2 probe noise verified (c=0, noise=1e-8 amp ratio): 21.004516106306905
+Stage 2 task alignment: [('2D_virtual_connected_B1', 0.015659), ('2D_virtual_split_B0', 0.01808), ('2D_task_aligned_euclid', 0.008519), ('2D_task_aligned_K1', 0.008823), ('4D_full_direct', 0.008519)]
+Stage 2 edge pruning (n, max_u_diff, max_rel_energy): [(4, '4.536e-03', '7.792e-01'), (8, '3.432e-03', '1.900e-01'), (16, '3.139e-04', '6.988e-03'), (32, '5.845e-07', '5.962e-06'), (64, '4.866e-13', '2.377e-12')]

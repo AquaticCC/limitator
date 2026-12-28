@@ -1,0 +1,11 @@
+# Core numerical & scientific stack (verified on Python 3.12.15)
+numpy>=2.0
+scipy>=1.14
+matplotlib>=3.9
+
+# Optional: required only to re-run small_model_pilot training scripts (read-only check.py needs numpy only)
+# torch>=2.4
+
+# Optional: required only to regenerate SMT formulas from scratch (archived logs & smt/ files included)
+# z3-solver>=4.13
+# cvc5>=1.2

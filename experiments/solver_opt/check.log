@@ -1,0 +1,8 @@
+[PASS] topology_single_solve.csv (48 rows; expander n=1024 fill=79.1x)
+[PASS] topology_trajectories.csv (176 rows; all constraints, bounds & tail reductions verified)
+[PASS] nonbanded_rank.csv (48 rows; expander n=512 rank=[4, 5, 5, 4])
+[PASS] switching_timing.csv (144 rows; 98% cache boundary verified)
+[PASS] stage8_fast_compare.csv (98 rows; 100% ok including 5/5 F=0.985 knife-edge cases)
+[PASS] Deterministic spot parity checks (Stage 7 band/splu/pcg & Newton<=SLSQP)
+[PASS] Figure present: solver_overview.png (608,859 bytes)
+All Stage 9 solver optimization invariants and 5 CSV tables verified.

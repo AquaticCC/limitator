@@ -1,0 +1,349 @@
+\pdfoutput=1
+% Let hyperref detect XeTeX during local previews. Keep the pdfLaTeX directive above for PDF builds.
+\ifdefined\XeTeXversion\let\pdfoutput\undefined\fi
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+
+\title{Exact online token coloring of the bull graph}
+
+\author{%
+  Yingtao Chen%
+  \thanks{Email: \texttt{aqu.chen@gmail.com}.}%
+}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the token coloring game on the bull graph $B$, the adversary presents tokens one at a time and promises that the resulting token graph is colorable with $w$ colors.
+We show that the optimal worst-case palette has size $w + \lfloor (w + 4)/6 \rfloor$, establishing the exact limiting ratio $7/6$.
+The online strategy tracks three residual capacities and three intersection sizes.
+In the sufficient palette range $s \ge 1$ and $w \le 6s + 1$, we also give a complete characterization of which partial colorings admit a causal strategy for every continuation allowed by the width promise.
+\end{abstract}
+
+\noindent\textbf{Keywords:} online graph coloring, token graph, bull graph, incremental multicoloring, online edge coloring.\\
+\noindent\textbf{MSC 2020:} 05C15, 68W27.
+
+\section{The game and its three resources}
+
+In the model of Milans and Wigal~\cite{MW20}, the host graph $G$ and a positive integer width $w$ are fixed and known to both players.
+At each step, the adversary places a token on a vertex of $G$; two tokens conflict if they occupy equal or adjacent vertices of $G$.
+Each token receives a color immediately and irrevocably, and vertices may receive repeated tokens.
+The adversary promises that at every step the resulting token graph has chromatic number at most $w$.
+Let $f(w,G)$ denote the least palette size sufficient for all plays of width at most $w$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  vtx/.style={circle, fill=black!85, text=white, font=\small\sffamily\bfseries, minimum size=20pt, inner sep=1pt},
+  edge/.style={line width=0.9pt, draw=black!75}
+]
+  \node[vtx] (x)  at (-3.6, 0.0) {$x$};
+  \node[vtx] (A)  at (-1.3, 0.0) {$A$};
+  \node[vtx] (y)  at ( 0.0,-1.0) {$y$};
+  \node[vtx] (Bp) at ( 1.3, 0.0) {$B'$};
+  \node[vtx] (z)  at ( 3.6, 0.0) {$z$};
+  \draw[edge] (x) -- (A) -- (Bp) -- (z);
+  \draw[edge] (A) -- (y) -- (Bp);
+\end{tikzpicture}
+\caption{The bull graph $B$ on vertices $\{x, A, y, B', z\}$.}
+\label{fig:bull}
+\end{figure}
+
+Label the five vertices of the bull graph $B$ as $x, A, y, B', z$ (Figure~\ref{fig:bull}), writing $B'$ for the right joint vertex to distinguish it from the host graph $B$.
+The five types $x, y, z, A, B'$ correspond to the resource sets $\{L\}$, $\{C\}$, $\{R\}$, $\{L,C\}$, and $\{C,R\}$, respectively; two tokens conflict if and only if their resource sets intersect.
+All tokens using a given resource form a clique, so the load on each resource is at most $w$.
+Conversely, whenever all three resource loads are at most $w$, one may color all $A$ and $B'$ tokens with pairwise distinct colors and then color the singleton tokens independently at each resource using unused colors.
+Thus the width-$w$ promise is equivalent to bounding each of the three resource loads by $w$.
+
+\begin{theorem}\label{thm:exact}
+For every positive integer $w$, letting $k = \lfloor w/2 \rfloor$, we have
+\[
+  f(w, B) = w + \left\lceil \frac{k}{3} \right\rceil = w + \left\lfloor \frac{w + 4}{6} \right\rfloor.
+\]
+\end{theorem}
+
+Milans and Wigal~\cite[Corollary~9 and Section~5]{MW20} obtained bounds of $\frac{7}{3}\lfloor w/2 \rfloor \le f(w,B) \le 3\lceil w/2 \rceil$ and asked for the asymptotics of this case.
+For even widths, their lower bound rounded up already matches Theorem~\ref{thm:exact}.
+At odd widths, Theorem~\ref{thm:exact} adds one color to their displayed lower bound rounded up.
+The main contribution is a matching online strategy for every positive integer width together with an exact characterization of winning partial colorings.
+
+\section{Why spare colors are necessary}
+
+At least $w$ colors are necessary by repeating tokens at $x$.
+Fix a palette of $w + s$ colors with integer $s \ge 0$; any strategy using at most $w + s$ colors may rename them in order of first appearance.
+Let $k = \lfloor w/2 \rfloor$.
+First present $w - k$ copies each of $x$ and $z$.
+At each end, $k + s$ colors remain free, while the center has not been used.
+Let $t$ denote the number of colors free at both ends.
+The continuation with $k$ copies each of $A$ and $B'$ is legal (center load $2k \le w$, end loads $w$) and requires $2k$ distinct colors in the union of the two free sets.
+Hence $2(k + s) - t \ge 2k$, which gives $t \le 2s$.
+
+Alternatively, from that same position after the $x$ and $z$ tokens, play $w - k$ copies of $y$.
+The center now has $k + s$ free colors, and either $k$ copies of $A$ or $k$ copies of $B'$ may follow (each reaching load $w$ at the center and at the chosen end).
+To be ready for both continuations, at least $k$ of the $k + s$ free center colors must be free at each end separately; hence at least $k - s$ of them must be free at both ends.
+Since no color is released, $t \ge k - s$.
+Combining $t \le 2s$ and $t \ge k - s$ yields $3s \ge k$.
+
+\section{The residual state and its thresholds}
+
+Fix any proper coloring of the tokens already played under the width-$w$ promise using a palette of $w + s$ colors.
+Let $a, b, c$ denote the remaining loads allowed at $L, R, C$, respectively, measured against $w$.
+Then the sets $X, Z, Y$ of colors free at $L, R, C$ have sizes $a + s$, $b + s$, $c + s$.
+Define $I = X \cap Y$ (colors free at $L$ and $C$) and $J = Z \cap Y$ (colors free at $R$ and $C$), and track the four counters
+\[
+  i = |I|, \qquad j = |J|, \qquad t = |I \cap J|, \qquad u = |I \cup J| = i + j - t.
+\]
+A partial coloring is \emph{winning} if it can be extended online by a single causal strategy for all continuations satisfying the three load bounds; future loads are measured independently of the current color assignments.
+Set
+\begin{align*}
+  h &= \min(a + b, c), & m &= \min(a, b, c), \\
+  d &= \min(2a, 2b, \max(a, b), c), \\
+  p &= \max\bigl(\min(a, c),\, \min(2a, h) - 2s\bigr), \\
+  q &= \max\bigl(\min(b, c),\, \min(2b, h) - 2s\bigr), \\
+  g &= \max(0,\, m - s,\, d - 3s).
+\end{align*}
+
+\begin{theorem}\label{thm:win}
+For integers $s \ge 1$ and $w \le 6s + 1$, a proper partial coloring with all three loads at most $w$ is winning if and only if
+\begin{equation}\label{eq:win}
+  i \ge p, \qquad j \ge q, \qquad u \ge h, \qquad t \ge g.
+\end{equation}
+\end{theorem}
+
+The inequalities~\eqref{eq:win} are necessary for every integer $s \ge 0$ without the restriction $w \le 6s + 1$.
+In the sufficient range, the strategy uses the counters only to choose a color category and then selects any color in that category.
+
+\begin{example}
+Take $w = 7$, $s = 1$, and $(a, b, c) = (3, 3, 6)$.
+Suppose $I$ and $J$ are disjoint triples among the seven free center colors, while each end also has the one remaining color outside the center.
+Six joint tokens are feasible immediately.
+After three center singletons, however, only four center colors remain, which cannot contain both triples.
+The intersection requirement $t \ge g = 2$ detects this obstruction before any new token arrives.
+\end{example}
+
+\section{Necessity from legal continuations}
+
+A run of joint tokens on either side alone forces $i \ge \min(a, c)$ and $j \ge \min(b, c)$.
+Presenting $\min(a, h)$ copies of $A$ followed by $h - \min(a, h) \le b$ copies of $B'$ is legal and requires $h$ distinct colors in $I \cup J$, so $u \ge h$.
+Reducing the center quota to $m$ by $c - m$ center singletons leaves $m + s$ free center colors, which must still contain at least $m$ colors free at $L$ and at least $m$ colors free at $R$, forcing at least $m - s$ colors free at all three resources; hence $t \ge m - s$.
+Every position reached from a winning state by a legal adversary prefix must itself be winning.
+
+\paragraph{The stronger bound on $i$.}
+If $a \ge c$, the bound $i \ge \min(a, c) = c$ already dominates $\min(2a, h) - 2s$.
+Otherwise $a < c$; reduce $b$ by $b - b'$ right singletons $z$ to $b' = \min(a, b, c - a)$.
+In the resulting position $(a, b', c)$, the union must have size at least $a + b'$, the right joint set has size at most $b' + s$, and the triple intersection has size at least $b' - s$ (since $b' \le a < c$ gives $\min(a, b', c) = b'$).
+Hence the left joint set has size at least $(a + b') - (b' + s) + (b' - s) = a + b' - 2s = \min(2a, h) - 2s$.
+Because sets never grow (indeed $z$ leaves $I$ unchanged), $i \ge p$.
+Symmetry yields $j \ge q$.
+
+\paragraph{The stronger bound on $t$.}
+Assume $a \le b$ by symmetry, and reduce the center quota to $c' = \min(b, c)$ by $c - c'$ center singletons $y$.
+In the resulting position $(a, b, c')$, the right joint set must retain at least $\min(b, c') = c'$ colors, and the left joint set must retain at least $\min(2a, c') - 2s$ colors (since $h' = \min(a + b, c') = c'$).
+Both sets lie inside the free center set of size $c' + s$, so their intersection has size at least $\min(2a, c') + c' - (c' + s) - 2s = \min(2a, c') - 3s = d - 3s$.
+Since $I \cap J$ only shrinks, $t \ge d - 3s$.
+
+\section{A capacity lemma}
+
+\begin{lemma}\label{lem:cap}
+Assume $s \ge 1$ and $0 \le a, b, c \le w \le 6s + 1$.
+Write $\alpha = \min(a, c)$ and $\beta = \min(b, c)$.
+Then the following inequalities and their left-right reflections hold:
+\begin{align}
+  g \le p &\le \min(\alpha + s,\, h), \qquad \text{with } g < p \text{ if } \alpha > 0, \label{eq:cap1} \\
+  h + g &\le \alpha + s + q, \label{eq:cap2} \\
+  p + q &\le h + s + g. \label{eq:cap3}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By symmetry assume $\alpha \le \beta$.
+Then $m = \alpha$ and $d = \min(2\alpha, \beta)$ (because $\min(\max(a, b), c) = \beta \le c$, and if $a > b$ then $\alpha \le \beta$ forces $b \ge c$, so $\alpha = \beta = c$).
+Since $\beta \le h \le \alpha + \beta$, the quantity $\delta = \alpha + \beta - h$ lies in $[0, \alpha]$.
+For $0 \le v \le h$, define $E(v) = \max\bigl(0,\, \min(v, h - v) - 2s\bigr)$.
+Then
+\[
+  p = \alpha + E(\alpha), \qquad q = \beta + E(\beta), \qquad E(\beta) = \max(0,\, \alpha - \delta - 2s).
+\]
+Indeed $\min(2a, h) = \min(2\alpha, h)$, and $h - \beta = \alpha - \delta \le \beta$.
+For every integer $v$, $\min(v, h - v) \le \lfloor h/2 \rfloor \le \lfloor (6s + 1)/2 \rfloor = 3s$, so $E(v) \le s$ and $E(v) \le h - v$; this gives the upper bounds in~\eqref{eq:cap1}.
+Moreover, $p \ge \alpha$ and $p \ge d - 2s$ (since $h \ge \beta \ge d$), so $p$ strictly exceeds all three terms defining $g$ whenever $\alpha > 0$, while $\alpha = 0$ gives $g = p = 0$.
+The reflected bound for $q$ follows from $q \ge \beta \ge d$ and $s \ge 1$.
+
+Because $\alpha - \delta \le \min(\alpha, \beta - \delta) = \min(\alpha, h - \alpha)$, we have $E(\beta) \le E(\alpha)$.
+In~\eqref{eq:cap2} and its reflection, the smaller of the two right-hand sides minus $h$ is therefore
+\[
+  s + \delta + E(\beta) = \max(s + \delta,\, \alpha - s).
+\]
+This dominates $0$ and $\alpha - s$.
+If $d - 3s > \alpha - s$, then $2\alpha \ge d > \alpha + 2s$ forces $\alpha \ge 2s + 1$, whence $d \le \beta = h - \alpha + \delta \le (6s + 1) - (2s + 1) + \delta = 4s + \delta$, giving $d - 3s \le s + \delta$.
+This proves~\eqref{eq:cap2} and its reflection.
+
+For~\eqref{eq:cap3}, we have $p + q - h = \delta + E(\alpha) + E(\beta)$.
+If $E(\beta) > 0$, then this equals $\alpha - 2s + E(\alpha) \le \alpha - s \le g$.
+If $E(\alpha) = E(\beta) = 0$, it equals $\delta \le \alpha \le g + s$.
+Otherwise $E(\beta) = 0 < E(\alpha)$, and then
+\[
+  \delta + E(\alpha) = \min(\alpha + \delta,\, \beta) - 2s \le d - 2s \le g + s,
+\]
+since $\alpha + \delta \le 2\alpha$.
+This completes the proof.
+\end{proof}
+
+By their definitions, all four thresholds $p, q, h, g$ are nondecreasing in each quota $a, b, c$.
+When a legal request arrives, primes denote thresholds recomputed from the updated quotas; in particular $p' \le p$, $q' \le q$, $h' \le h$, and $g' \le g$.
+
+\section{How a move changes the counters}
+
+The colors free at $C$ partition into four categories: those outside $I \cup J$, those in $I \setminus J$, those in $J \setminus I$, and those in $I \cap J$ (shared colors).
+Their sizes are $c + s - u$, $i - t$, $j - t$, and $t$, respectively.
+At $L$, the number of free colors outside $I$ is $a + s - i$; the right side is symmetric.
+Thus the quotas and counters determine which categories are nonempty, and within any category all colors induce the same counter updates.
+A left singleton using a shared color removes it from $I$ while leaving it in $J$, whereas a joint token always consumes a center color.
+Table~\ref{tab:updates} summarizes the updates to $(i, j, t, u)$; right-hand moves follow by reflection.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lc@{}}
+\toprule
+Move and color category & $(\Delta i,\, \Delta j,\, \Delta t,\, \Delta u)$ \\
+\midrule
+$x$ outside $I$, or $y$ outside $I \cup J$ & $(0,\, 0,\, 0,\, 0)$ \\
+$x$, $y$, or $A$ using $I \setminus J$ & $(-1,\, 0,\, 0,\, -1)$ \\
+$x$ using a shared color ($I \cap J$) & $(-1,\, 0,\, -1,\, 0)$ \\
+$y$, $A$, or $B'$ using a shared color ($I \cap J$) & $(-1,\, -1,\, -1,\, -1)$ \\
+\bottomrule
+\end{tabular}
+\caption{Counter updates induced by each move category (right-side singletons symmetric).}
+\label{tab:updates}
+\end{table}
+
+\section{A strategy closed under every legal move}
+
+We show that under $s \ge 1$ and $w \le 6s + 1$, every legal request from a state satisfying~\eqref{eq:win} admits a color choice whose successor again satisfies~\eqref{eq:win}, using the capacity bounds of Lemma~\ref{lem:cap}.
+
+\paragraph{Left singleton $x$ ($a \ge 1$).}
+Use a free left color outside $I$ if one exists; all counters are unchanged.
+Otherwise $i = a + s$, and the new left count $i - 1 = a - 1 + s$ is at least $p'$ by~\eqref{eq:cap1}.
+If $t > g'$, choose a shared color; this decreases $i$ and $t$ by $1$ while leaving $j$ and $u$ unchanged (the color remains free on the right).
+If $t = g'$, then $i = a + s > t$: indeed $g < p \le i$ when $c > 0$ by~\eqref{eq:cap1}, and $g = g' = 0 < a + s = i$ when $c = 0$.
+Choose a color in $I \setminus J$, decreasing $i$ and $u$ by $1$ while leaving $j$ and $t$ unchanged.
+Applying~\eqref{eq:cap2} to $(a - 1, b, c)$ with $\min(a - 1, c) \le a - 1$ gives
+\[
+  h' \le a - 1 + s + q' - g' \le i - 1 + j - t = u - 1.
+\]
+The right singleton $z$ is symmetric.
+
+\paragraph{Center singleton $y$ ($c \ge 1$).}
+Use a free center color outside $I \cup J$ if one exists.
+Otherwise $u = c + s$, and every center color yields $u - 1 = c - 1 + s \ge h'$.
+If $i \le p'$ and $j \le q'$, then~\eqref{eq:cap3} and $h' \le c - 1$ give
+\[
+  c + s = i + j - t \le p' + q' - g' \le h' + s \le c - 1 + s,
+\]
+a contradiction.
+Hence at least one side has slack ($i > p'$ or $j > q'$).
+Use a color exclusive to a slack side if one exists.
+If the left side has slack ($i > p'$) but $i = t$, then $j = u = c + s > q'$ by~\eqref{eq:cap1}, so the right side also has slack; the reflected case is identical.
+If neither slack side has an exclusive color, then $i = j = t = c + s$, and using a shared color succeeds since $g' \le p' \le c - 1 + s = i - 1$ and $q' \le c - 1 + s = j - 1$.
+
+\paragraph{Left joint token $A$ ($a, c \ge 1$).}
+Both $a$ and $c$ decrease by $1$, so $h' = h - 1$.
+Since $\min(a, c)$ drops by $1$ and $\min(2a, h)$ drops by at least $1$, we have $p' \le p - 1$.
+If $i > t$, choose a color in $I \setminus J$; then $i - 1 \ge p - 1 \ge p'$, $u - 1 \ge h - 1 = h'$, while $j$ and $t$ are unchanged.
+Otherwise $i = t$ and $j = u$.
+Choose a shared color, decreasing all four counters by $1$: by~\eqref{eq:cap1}, $t = i \ge p > g \ge g'$ (as $\alpha = \min(a, c) > 0$), and $j - 1 = u - 1 \ge h - 1 = h' \ge q'$.
+The right joint token $B'$ is symmetric.
+
+\begin{proof}[Proof of Theorem~\ref{thm:win} and Theorem~\ref{thm:exact}]
+Every legal move decreases $a + b + c$, and at $a = b = c = 0$ no legal move remains.
+Induction on $a + b + c$ proves sufficiency in Theorem~\ref{thm:win}; necessity was established in Section~4.
+For Theorem~\ref{thm:exact}, when $w = 1$ no two conflicting tokens can be presented, so one color suffices.
+For $w \ge 2$, set $s = \lceil \lfloor w/2 \rfloor / 3 \rceil$; then $s \ge 1$ and $\lfloor w/2 \rfloor \le 3s$, so $w \le 6s + 1$.
+Initially $a = b = c = w$ and $i = j = t = u = w + s$, so~\eqref{eq:win} holds by~\eqref{eq:cap1} and $h \le w$.
+Theorem~\ref{thm:win} gives the matching upper bound, and writing $w = 6r + j$ ($0 \le j \le 5$) yields $s = r$ for $j \in \{0, 1\}$ and $s = r + 1$ for $j \in \{2, 3, 4, 5\}$, which equals $\lfloor (w + 4)/6 \rfloor$.
+Combining with Section~2 completes the proof.
+\end{proof}
+
+\section{Why the width hypothesis matters}
+
+The restriction $w \le 6s + 1$ in Theorem~\ref{thm:win} is sharp for any criterion valid at every position of a fixed palette.
+At the empty initial position $a = b = c = w$, we have $p = q = h = w$ and $g \le w$, so~\eqref{eq:win} holds for every $s \ge 0$.
+For $w \ge 6s + 2$, however, Section~2 forces $3s \ge \lfloor w/2 \rfloor \ge 3s + 1$, a contradiction.
+In particular, at $w = 8$ with nine colors ($s = 1$), the empty position satisfies~\eqref{eq:win} yet is losing.
+
+\section{Algorithm and equivalent models}
+
+\paragraph{Implementation.}
+The online decision depends only on which category is chosen.
+Maintaining eight doubly linked lists indexed by the subset of $\{L, C, R\}$ where each color remains free allows selecting a color and moving it between lists in $O(1)$ time on a word RAM (after $O(w + s)$ initialization), using $O(w + s)$ memory.
+
+\begin{example}
+Take $w = 8$ and $s = 2$.
+After four $x$ and four $z$ tokens, suppose exactly two colors remain free at both ends, so $(i, j, t, u) = (6, 6, 2, 10)$.
+When a center singleton $y$ arrives, no color lies outside $I \cup J$.
+Selecting a color in $I \setminus J$ yields $(i, j, t, u) = (5, 6, 2, 9)$, meeting the new thresholds $(p', q', g', h') = (4, 4, 2, 7)$.
+Selecting a shared color instead drops $t$ to $1 < g'$, forfeiting the guarantee even though the move is locally legal.
+\end{example}
+
+\paragraph{An equivalent online edge-coloring model.}
+Take a path $L\text{--}C\text{--}R$ and attach a private leaf to each of its three vertices, forming a $5$-edge tree.
+Each token corresponds to an edge of one of these five types, with repeated tokens creating parallel edges; token conflict is exactly edge incidence, and the width-$w$ promise is exactly a maximum-degree bound of $w$.
+Theorem~\ref{thm:exact} therefore also gives the optimal palette size for irrevocable online edge coloring of multigraphs supported on this $5$-edge tree when the supporting tree and degree bound are known.
+
+\section{Related work}
+
+The token coloring game on a fixed host~\cite{MW20} is an incremental multicoloring problem with a known upper bound $w$ on the final offline chromatic number (which need not be attained; in particular, the online algorithm does not know the final token multiplicities).
+Chrobak, Je\.{z}, and Sgall~\cite{CJS13} study asymptotic competitive ratios for incremental frequency allocation on bipartite graphs using intersecting set-family invariants.
+Christ, Favrholdt, and Larsen~\cite{CFL15} analyze online multicoloring with advice on paths and hexagonal graphs.
+In contrast, the bull graph contains a triangle, both players know $w$ in advance, and Theorems~\ref{thm:exact} and~\ref{thm:win} determine the exact integer palette size for all $w \ge 1$ together with the full set of winning partial colorings in the sufficient palette range.
+
+\section*{Research contributions and use of AI}
+\small
+
+Yingtao Chen initiated the study of when local scheduling rules compose, requested counterexamples and a separate review of the bull graph result, and takes sole responsibility for this paper.
+The project used two AI assistants, Astra (OpenAI Codex) and Neon (Google Gemini), for mathematical exploration, verification code and English drafting.
+In the recorded work with Astra, the crossing example led to the exact palette formula and the winning-state criterion.
+Astra helped derive the strategy, identified and repaired a gap in the case $c=0$, and implemented a separate five-vertex game solver and integer checks.
+The enumeration tests finite instances. The two SMT solvers check the same encoded arithmetic obligations. The general result rests on the proofs in this paper.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+
+\bibitem{MW20}
+K.~G. Milans and M.~C. Wigal,
+\emph{Online coloring a token graph},
+Graphs and Combinatorics \textbf{36} (2020), 153--165.
+\href{https://doi.org/10.1007/s00373-019-02125-z}{doi:10.1007/s00373-019-02125-z};
+preprint \href{https://arxiv.org/abs/1712.08699}{arXiv:1712.08699}.
+
+\bibitem{CJS13}
+M.~Chrobak, \L{}.~Je\.{z}, and J.~Sgall,
+\emph{Better bounds for incremental frequency allocation in bipartite graphs},
+Theoretical Computer Science \textbf{514} (2013), 75--83.
+\href{https://doi.org/10.1016/j.tcs.2012.05.020}{doi:10.1016/j.tcs.2012.05.020};
+preprint \href{https://arxiv.org/abs/1102.3393}{arXiv:1102.3393}.
+
+\bibitem{CFL15}
+M.~G. Christ, L.~M. Favrholdt, and K.~S. Larsen,
+\emph{Online multi-coloring with advice},
+Theoretical Computer Science \textbf{596} (2015), 79--91.
+\href{https://doi.org/10.1016/j.tcs.2015.06.044}{doi:10.1016/j.tcs.2015.06.044};
+preprint \href{https://arxiv.org/abs/1409.1722}{arXiv:1409.1722}.
+
+\end{thebibliography}
+
+\end{document}

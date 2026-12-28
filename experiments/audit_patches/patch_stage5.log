@@ -1,0 +1,9 @@
+Stage 5 bugfixes verified: nonuniform old_crashed=False unsound=20; tol-tie old crashed=True, new uncertain=1
+n=32 sparse physical_blocks | broad=12.67 (cost=21.43) | boundary=30.30 (cost=52.60, full= 58.1%)
+n=32 sparse paired_blocks   | broad=15.29 (cost=22.09) | boundary=30.30 (cost=44.61, full= 57.6%)
+n=32 paired physical_blocks | broad=15.24 (cost=22.86) | boundary=31.97 (cost=47.95, full= 99.6%)
+n=32 paired paired_blocks   | broad=14.30 (cost=22.46) | boundary=30.54 (cost=49.08, full= 63.9%)
+n=64 sparse physical_blocks | broad=21.17 (cost=30.05) | boundary=60.70 (cost=83.04, full= 58.8%)
+n=64 sparse paired_blocks   | broad=23.76 (cost=32.90) | boundary=61.24 (cost=83.17, full= 64.8%)
+n=64 paired physical_blocks | broad=25.42 (cost=34.68) | boundary=61.02 (cost=83.53, full= 63.5%)
+n=64 paired paired_blocks   | broad=24.97 (cost=34.89) | boundary=60.30 (cost=85.36, full= 44.9%)

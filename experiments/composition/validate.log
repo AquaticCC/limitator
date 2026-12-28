@@ -1,0 +1,37 @@
+languages {'m': 3, 'N': 2, 'groups': '-', 'states': 4096, 'edges': 24576, 'classes': 729, 'cut_tests': 1284}
+languages {'m': 3, 'N': 2, 'groups': '01', 'states': 4096, 'edges': 25088, 'classes': 810, 'cut_tests': 3833}
+languages {'m': 3, 'N': 2, 'groups': '02', 'states': 4096, 'edges': 25088, 'classes': 810, 'cut_tests': 3833}
+languages {'m': 3, 'N': 2, 'groups': '12', 'states': 4096, 'edges': 25088, 'classes': 810, 'cut_tests': 3833}
+languages {'m': 3, 'N': 2, 'groups': '012', 'states': 4096, 'edges': 24704, 'classes': 783, 'cut_tests': 3833}
+languages {'m': 3, 'N': 2, 'groups': '01 012', 'states': 4096, 'edges': 25216, 'classes': 855, 'cut_tests': 11475}
+languages {'m': 3, 'N': 2, 'groups': '02 012', 'states': 4096, 'edges': 25216, 'classes': 855, 'cut_tests': 11475}
+languages {'m': 3, 'N': 2, 'groups': '12 012', 'states': 4096, 'edges': 25216, 'classes': 855, 'cut_tests': 11475}
+minimax {'width': 1, 'spares': 0, 'palette': 1, 'winning': True, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 8}
+minimax {'width': 2, 'spares': 0, 'palette': 2, 'winning': False, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 25}
+minimax {'width': 2, 'spares': 1, 'palette': 3, 'winning': True, 'all_residual_tests': 71, 'winning_residual': 71, 'visited': 71}
+minimax {'width': 3, 'spares': 0, 'palette': 3, 'winning': False, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 49}
+minimax {'width': 3, 'spares': 1, 'palette': 4, 'winning': True, 'all_residual_tests': 239, 'winning_residual': 223, 'visited': 239}
+minimax {'width': 4, 'spares': 0, 'palette': 4, 'winning': False, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 74}
+minimax {'width': 4, 'spares': 1, 'palette': 5, 'winning': True, 'all_residual_tests': 641, 'winning_residual': 529, 'visited': 641}
+minimax {'width': 5, 'spares': 0, 'palette': 5, 'winning': False, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 101}
+minimax {'width': 5, 'spares': 1, 'palette': 6, 'winning': True, 'all_residual_tests': 1484, 'winning_residual': 1049, 'visited': 1484}
+minimax {'width': 6, 'spares': 0, 'palette': 6, 'winning': False, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 130}
+minimax {'width': 6, 'spares': 1, 'palette': 7, 'winning': True, 'all_residual_tests': 3095, 'winning_residual': 1843, 'visited': 3095}
+minimax {'width': 7, 'spares': 0, 'palette': 7, 'winning': False, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 161}
+minimax {'width': 7, 'spares': 1, 'palette': 8, 'winning': True, 'all_residual_tests': 5966, 'winning_residual': 2956, 'visited': 5966}
+minimax {'width': 8, 'spares': 1, 'palette': 9, 'winning': False, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 2961}
+minimax {'width': 8, 'spares': 2, 'palette': 10, 'winning': True, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 2717}
+minimax {'width': 9, 'spares': 1, 'palette': 10, 'winning': False, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 3028}
+minimax {'width': 9, 'spares': 2, 'palette': 11, 'winning': True, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 4925}
+minimax {'width': 10, 'spares': 1, 'palette': 11, 'winning': False, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 4066}
+minimax {'width': 10, 'spares': 2, 'palette': 12, 'winning': True, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 8653}
+minimax {'width': 11, 'spares': 1, 'palette': 12, 'winning': False, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 4657}
+minimax {'width': 11, 'spares': 2, 'palette': 13, 'winning': True, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 14336}
+minimax {'width': 12, 'spares': 1, 'palette': 13, 'winning': False, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 5316}
+minimax {'width': 12, 'spares': 2, 'palette': 14, 'winning': True, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 22197}
+minimax {'width': 13, 'spares': 1, 'palette': 14, 'winning': False, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 6005}
+minimax {'width': 13, 'spares': 2, 'palette': 15, 'winning': True, 'all_residual_tests': 0, 'winning_residual': 0, 'visited': 33047}
+PASS 1 7 1511 6415
+PASS 2 13 23439 107889
+PASS 3 19 150876 714564
+PASS 4 25 621185 2984089

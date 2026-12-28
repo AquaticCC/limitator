@@ -1,0 +1,12 @@
+8 {'m': 1, 'seed': 43, 'factor': '1.001', 'status': 'outside', 'rank': 3, 'ub': np.float64(0.0038717175317634447), 'reference': 1.002277196910422}
+16 {'m': 1, 'seed': 47, 'factor': '1.001', 'status': 'outside', 'rank': 3, 'ub': np.float64(0.005599123940868983), 'reference': 1.0021664528423784}
+24 {'m': 1, 'seed': 51, 'factor': '1.001', 'status': 'outside', 'rank': 3, 'ub': np.float64(0.005128003199600169), 'reference': 1.002162860215567}
+32 {'m': 2, 'seed': 43, 'factor': '1.001', 'status': 'outside', 'rank': 3, 'ub': np.float64(0.007408771731577805), 'reference': 1.0021600591702096}
+40 {'m': 2, 'seed': 47, 'factor': '1.001', 'status': 'outside', 'rank': 4, 'ub': np.float64(0.0030512156597118506), 'reference': 1.0023549310677895}
+48 {'m': 2, 'seed': 51, 'factor': '1.001', 'status': 'outside', 'rank': 3, 'ub': np.float64(0.007110475808561159), 'reference': 1.0024077179370863}
+56 {'m': 4, 'seed': 43, 'factor': '1.001', 'status': 'outside', 'rank': 3, 'ub': np.float64(0.006001668209936802), 'reference': 1.0023158106988619}
+64 {'m': 4, 'seed': 47, 'factor': '1.001', 'status': 'outside', 'rank': 4, 'ub': np.float64(0.008619464628916579), 'reference': 1.0024286238004358}
+72 {'m': 4, 'seed': 51, 'factor': '1.001', 'status': 'outside', 'rank': 4, 'ub': np.float64(0.006256072701234767), 'reference': 1.0024072117300402}
+80 {'m': 8, 'seed': 43, 'factor': '1.001', 'status': 'outside', 'rank': 4, 'ub': np.float64(0.00663162391527232), 'reference': 1.002355881663772}
+88 {'m': 8, 'seed': 47, 'factor': '1.001', 'status': 'outside', 'rank': 4, 'ub': np.float64(0.005997049040539917), 'reference': 1.0025521284533405}
+96 {'m': 8, 'seed': 51, 'factor': '1.001', 'status': 'outside', 'rank': 4, 'ub': np.float64(0.005985421453847062), 'reference': 1.0025217759859821}

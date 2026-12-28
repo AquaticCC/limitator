@@ -1,0 +1,15 @@
+=== Stage 6 GAMMA n-scaling control (m=4, scale=0.98, quad base=0.9604) ===
+  fixed_gamma_p8   | n= 32: cost=1.0985 (qshare= 7.4%, inf=6/6, r=13) | n= 64: cost=0.9990 (qshare= 2.4%, inf=2/6, r=13) | n=128: cost=0.9720 (qshare= 0.8%, inf=0/6, r=13)
+  scaled_n2_p8     | n= 32: cost=1.0985 (qshare= 7.4%, inf=6/6, r=13) | n= 64: cost=1.0403 (qshare= 3.3%, inf=6/6, r=13) | n=128: cost=1.0071 (qshare= 1.5%, inf=5/6, r=13)
+  fixed_gamma_full | n= 32: cost=1.9464 (qshare=46.1%, inf=6/6, r=31) | n= 64: cost=1.4105 (qshare=27.8%, inf=6/6, r=63) | n=128: cost=1.1856 (qshare=16.7%, inf=6/6, r=127)
+  scaled_n1_full   | n= 32: cost=1.9464 (qshare=46.1%, inf=6/6, r=31) | n= 64: cost=1.7891 (qshare=39.7%, inf=6/6, r=63) | n=128: cost=1.7093 (qshare=35.9%, inf=6/6, r=127)
+Stage 7 scaled n=  32 gamma=   200 | width=0.2910 | qshare_L=32.1% | rank@1%=[4, 4, 4, 4] | rank@0.1%=[6, 6, 6, 6]
+Stage 7 scaled n=  64 gamma=   400 | width=0.2998 | qshare_L=27.4% | rank@1%=[4, 4, 5, 4] | rank@0.1%=[6, 5, 6, 6]
+Stage 7 scaled n= 128 gamma=   800 | width=0.3039 | qshare_L=25.2% | rank@1%=[4, 4, 5, 3] | rank@0.1%=[6, 6, 6, 6]
+Stage 7 scaled n= 256 gamma=  1600 | width=0.3055 | qshare_L=24.3% | rank@1%=[4, 4, 5, 3] | rank@0.1%=[6, 5, 6, 6]
+Stage 7 scaled n= 512 gamma=  3200 | width=0.3062 | qshare_L=24.0% | rank@1%=[4, 4, 5, 3] | rank@0.1%=[6, 6, 6, 6]
+Stage 7 scaled n=1024 gamma=  6400 | width=0.3065 | qshare_L=23.8% | rank@1%=[4, 4, 5, 3] | rank@0.1%=[6, 6, 6, 6]
+Switching scaled @0.98 n=  64 cap=4: reuse=45/192 (23.4%), primal=75, dual=68
+Switching scaled @0.98 n=  64 cap=8: reuse=158/192 (82.3%), primal=15, dual=15
+Switching scaled @0.98 n=1024 cap=4: reuse=62/192 (32.3%), primal=70, dual=56
+Switching scaled @0.98 n=1024 cap=8: reuse=160/192 (83.3%), primal=15, dual=13

@@ -1,0 +1,3 @@
+{'width': 2, 'sizes': '2+1+1', 'states': 93829, 'attempts': 1032119, 'accepted': 486776, 'reported': '-', 'test': 'all reachable with offline oracle'}
+{'width': 64, 'sizes': '2+3+4', 'states': '-', 'attempts': 2886, 'accepted': 2730, 'reported': 1009, 'test': 'seed 1101, six runs to saturation'}
+{'width': 64, 'sizes': '16+16+32', 'states': '-', 'attempts': 14479, 'accepted': 13333, 'reported': 1072, 'test': 'seed 1101, six runs to saturation'}

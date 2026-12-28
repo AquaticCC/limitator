@@ -1,0 +1,16 @@
+audit_patches All Stage 1-6 audit patch invariants and 15 CSV tables verified.
+bifurcation All Stage 8 bifurcation integration invariants and 7 CSV tables verified.
+solver_opt All Stage 9 solver optimization invariants and 5 CSV tables verified.
+small_model_pilot All small_model_pilot invariants and 5 CSV tables verified.
+direct_construct ALL STAGE 10 INVARIANTS PASSED.
+n topo steps full_solver_calls l3_unroll_calls reuse_4d_pct max_cost max_cert_gap min_gap
+64 paired_ring 400 0 16 96.0 0.80934 0.009723 0.000231
+64 grid_2d 400 0 12 97.0 0.23795 0.00989 0.000188
+64 expander_d3 400 0 19 95.25 0.45321 0.009984 0.000284
+512 paired_ring 400 0 18 95.5 0.82732 0.009886 0.000222
+512 grid_2d 400 0 6 98.5 0.17644 0.009896 0.000303
+512 expander_d3 400 0 17 95.75 0.36888 0.009925 0.000277
+1024 paired_ring 400 0 18 95.5 0.83354 0.009983 0.000222
+1024 grid_2d 400 0 6 98.5 0.1552 0.00996 0.000387
+1024 expander_d3 400 0 18 95.5 0.34043 0.009892 0.000299
+Matched 9/9 stored D runs without reference trajectories or the blocked calls.

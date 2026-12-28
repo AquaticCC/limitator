@@ -1,0 +1,14 @@
+Stage 6A rank-adaptive planner verified: old Cholesky crashed on 18/20 same-link + repeat_test; adaptive passed 41/41 with max err=2.745e-12
+Stage 6B m=1 scale=0.80 (FEASIBLE  ): old med= 13.5 -> early med=  9.5
+Stage 6B m=1 scale=0.98 (FEASIBLE  ): old med= 15.0 -> early med=  7.0
+Stage 6B m=1 scale=1.25 (FEASIBLE  ): old med= 15.0 -> early med=  5.0
+Stage 6B m=4 scale=0.80 (FEASIBLE  ): old med= 26.5 -> early med= 23.0
+Stage 6B m=4 scale=0.98 (FEASIBLE  ): old med= 28.0 -> early med= 16.0
+Stage 6B m=4 scale=1.25 (FEASIBLE  ): old med= 30.5 -> early med= 10.0
+Stage 6B m=8 scale=0.80 (FEASIBLE  ): old med= 84.0 -> early med= 74.0
+Stage 6B m=8 scale=0.98 (FEASIBLE  ): old med= 91.0 -> early med= 45.0
+Stage 6B m=8 scale=1.25 (INFEASIBLE): old med= 86.0 -> early med= 26.5
+Contradictory infeasible test: certified INFEASIBLE in 6 calls (dual=1.454)
+Stage 6C uniform_63    @scale=0.80: p0_oracle_pass=20/20, p0_agg_pass=0/20, agg_med_p=63.0, mean_hi0_ratio=9.08x
+Stage 6C decay_0.65_63 @scale=0.80: p0_oracle_pass=20/20, p0_agg_pass=20/20, agg_med_p=0.0, mean_hi0_ratio=1.05x
+Stage 6D vertical drift (1200 steps, amp=0.07): no_fb max_y_err=2.014e-04 -> with_fb max_y_err=1.784e-05 (11.3x reduction)

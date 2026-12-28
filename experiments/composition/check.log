@@ -1,0 +1,2 @@
+Stage 11 records, concrete witnesses, minimax spot checks and concrete adversarial runs passed.
+Symbolic log is separate. Re-run symbolic.py with z3-solver to verify its formulas.

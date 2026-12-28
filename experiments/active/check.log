@@ -1,0 +1,7 @@
+Recomputed 36 stored interfaces and 1476 interpolations, maximum residual and bound 6.950169606501078e-14 0.009284284700498259
+All 20 matched size increments include the preceding velocity interval.
+Boundary 96/96 Counter({'4': 58, '3': 36, '5': 2})
+7200 Counter({'reuse': 7089, 'dual': 66, 'primal': 27, 'empty': 18})
+384 Counter({'reuse': 169, 'primal': 126, 'dual': 81, 'empty': 8})
+384 Counter({'reuse': 274, 'dual': 94, 'empty': 8, 'primal': 8})
+Recorded checks passed

@@ -1,0 +1,19 @@
+amp=0.64 (yH=3.601): exact P1_full=0.5441, P_edge(F~0.985)=0.54392
+amp=0.66 (yH=3.576): exact P1_full=0.5612, P_edge(F~0.985)=0.56099
+amp=0.68 (yH=3.551): exact P1_full=0.5765, P_edge(F~0.985)=0.57624
+amp=0.70 (yH=3.525): exact P1_full=0.5849, P_edge(F~0.985)=0.58437
+amp=0.72 (yH=3.498): exact P1_full=0.6029, P_edge(F~0.985)=0.60243
+
+=== Two-phase Summary (30 runs = 5 postures x 6 levels incl. F~0.985 edge) ===
+  full          | all_ok=30/30 | edge_ok=5/5 | mean_reuse=  0.0% | mean_drift_p1=0.00000
+  fixed_0.05    | all_ok=28/30 | edge_ok=3/5 | mean_reuse= 96.3% | mean_drift_p1=0.02200
+  fixed_0.01    | all_ok=30/30 | edge_ok=5/5 | mean_reuse= 95.7% | mean_drift_p1=0.00805
+  fixed_0.0005  | all_ok=30/30 | edge_ok=5/5 | mean_reuse= 93.3% | mean_drift_p1=0.00122
+  adaptive      | all_ok=30/30 | edge_ok=5/5 | mean_reuse= 92.0% | mean_drift_p1=0.00118
+
+=== C-arch Phase-2 Boundary Stress (12 runs = 4 geometries x F_full in {0.95, 0.98, 0.995}) ===
+  full          | ok=12/12 | mean_excess=+0.0000 | max_excess=+0.0000 | mean_reuse=  0.0%
+  fixed_0.05    | ok=12/12 | mean_excess=-0.0172 | max_excess=-0.0106 | mean_reuse= 94.1%
+  fixed_0.01    | ok=12/12 | mean_excess=-0.0053 | max_excess=-0.0021 | mean_reuse= 92.0%
+  fixed_0.0005  | ok=12/12 | mean_excess=-0.0002 | max_excess=+0.0004 | mean_reuse= 87.3%
+  adaptive      | ok=12/12 | mean_excess=-0.0039 | max_excess=-0.0028 | mean_reuse= 84.6%

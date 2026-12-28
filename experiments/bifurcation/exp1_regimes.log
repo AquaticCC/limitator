@@ -1,0 +1,4 @@
+Phase 1 exact: min_prep maxF=0.2456 minG=0.0630 | wide_R maxF=0.8542 minG=0.2153 | wide_L maxF=0.1989 minG=0.1602
+Exact 64-DOF thresholds (gamma=400): P0_min=0.4053, P1_auto_R=0.5529, P1_auto_L=0.4905, P2_1bit_R=1.3994, P2_1bit_L=1.4026
+Regime sweep counts: {'AUTONOMOUS_MIN': 2, 'AUTONOMOUS_WIDE': 3, 'BRANCH_1BIT': 16, 'INFEASIBLE': 2}
+Dynamic deadline (P=0.9, T_close=14.0): latest ok t_ask=4.5, earliest fail t_ask=5.0

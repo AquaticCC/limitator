@@ -1,0 +1,32 @@
+base & shifted determinants 55 79 G 0.4363636363636364 G from pin 0.43636363636363606 G from unit response 0.43636363636363634
+budget=0.000 lift=0.000000000 A=0.416190379 C=2.332380758
+budget=0.020 lift=0.132115652 A=0.580398760 C=2.332380758
+budget=0.100 lift=0.265833333 A=0.743279553 C=2.332380758
+task envelope 0.3 1.2 Decision(mode='AUTONOMOUS', side=1, margin=np.float64(0.2803987600135361))
+task envelope 0.6 0.6 Decision(mode='NO_COMMON_SIDE', side=0, margin=np.float64(-0.019601239986463903))
+task envelope 1.2 1.2 Decision(mode='NO_COMMON_SIDE', side=0, margin=np.float64(-0.6196012399864639))
+task envelope 0.0 2.5 Decision(mode='SPAN_LIMIT', side=0, margin=np.float64(-0.16761924206188006))
+same envelope, (common sides mask, impossible individual) (0, False) (0, True)
+uncertain 0.55 ('AUTONOMOUS', np.float64(0.5686300875895303), np.float64(0.5921618999346221))
+uncertain 0.58 ('REFINE_LOCAL', np.float64(0.5686300875895303), np.float64(0.5921618999346221))
+uncertain 0.61 ('NO_COMMON_SIDE', np.float64(0.5686300875895303), np.float64(0.5921618999346221))
+prior symmetric decision matches 1405
+post-closure continuous test paths 1200 samples each 301 max tip error 1.7342238036525468e-15
+50 nonuniform paths, max port error 5.551115123125783e-17
+hidden tail [3, 3, 3, 3] A 0.5803987600135361 ('AUTONOMOUS', 1)
+hidden tail [3, 3, 4, 4] A 0.5767294040311851 ('NO_COMMON_SIDE', 1)
+4096 internal variables A 0.5806435385267171
+extra sites 0 A interval 0.5686635593 0.5806435385
+extra sites 1 A interval 0.5789574512 0.5806435385
+extra sites 2 A interval 0.58039876 0.5806435385
+extra sites 3 A interval 0.5806078515 0.5806435385
+extra sites 4 A interval 0.5806383324 0.5806435385
+extra sites 5 A interval 0.580642779 0.5806435385
+10001 symmetric amplitudes (0 to 1) by additional sites inspected {0: 9881, 1: 103, 2: 14, 3: 3}
+broad overhead 1 total prefix sizes (2, 3, 4, 5) mean additional cost 0.027997
+broad overhead 10 total prefix sizes (2, 4, 5) mean additional cost 0.147285
+broad overhead 100 total prefix sizes (2, 5) mean additional cost 1.235876
+10001 near-boundary trials by extra sites inspected {2: 3988, 3: 2091, 4: 305, 5: 44, 6: 7, 7: 1, 0: 3565}
+near overhead 1 total prefix sizes (2, 4, 5, 6, 7, 8, 9) mean additional cost 2.50375
+near overhead 10 total prefix sizes (2, 5, 7, 9) mean additional cost 8.80392
+near overhead 100 total prefix sizes (2, 6, 9) mean additional cost 67.463254

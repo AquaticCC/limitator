@@ -1,0 +1,884 @@
+\pdfoutput=1
+% Let hyperref detect XeTeX during local previews. Keep the pdfLaTeX directive above for PDF builds.
+\ifdefined\XeTeXversion\let\pdfoutput\undefined\fi
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Hfam}{\mathcal{H}}
+\newcommand{\Gfam}{\mathcal{G}}
+\newcommand{\Rlang}{R}
+\newcommand{\Nset}{\mathbb{N}}
+\newcommand{\Zset}{\mathbb{Z}}
+
+\title{Compositional Limitators: Laminar Module Replacement and Exact Quotients in Synchronous Online Scheduling}
+
+\author{%
+  Yingtao Chen%
+  \thanks{Email: \texttt{aqu.chen@gmail.com}.}%
+}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conventional approaches to complex discrete-event and multi-resource systems first construct or model the full physical state space and then seek post-hoc abstractions, bisimulations, or compositional quotients.
+We study an inverted mechanism---a \emph{Limitator}---that actively shapes local behavioral constraints on a high-dimensional physical realization so that it closes directly onto a low-dimensional, task-equivalent quotient projection without ever enumerating the full product state space.
+Working in an irrevocable, non-migratable, same-index synchronous multi-cluster scheduling model with mixed single-slot and whole-machine requests, we establish four exact structural theorems.
+First, for any laminar family of synchronous support sets and any arbitrarily fragmented initial physical state, we prove that the intersection-count projection yields the exact Myhill--Nerode suffix-language quotient together with a closed-form local realization.
+Second, starting from empty clusters of width $N \ge 2$, a zero-spare lossless online Limitator exists \emph{if and only if} the synchronous family is laminar: an active prefix-alignment policy eliminates all interaction state (reducing equivalence classes to $(3N+1)^m$), whereas any crossing pair induces a three-suffix obstruction with randomized worst-case success at most $2/3$.
+We also separate state dimension from initialization communication via a $\lceil \log_2 \binom{N}{k} \rceil$-bit one-way lower bound for unaligned clusters.
+Third, our centerpiece \emph{Module Replacement Theorem} proves that under \emph{any} crossing upper-level hypergraph, each virtual upper node may be replaced by an arbitrary-size laminar sub-module (participating as a whole module in cross-module tasks) via a single-scalar upload interface and deferred injective label binding; this expansion \emph{exactly preserves} both offline feasibility and the minimum uniform spare capacity $s_{\min}$.
+Fourth, combining module replacement with the companion exact bull-graph bound yields the closed-form optimal spare capacity $s_{\min}(N) = \lfloor(N+4)/6\rfloor$ for arbitrary-size three-module crossing systems.
+We give sharp counterexamples showing why single-leaf cross-module targeting breaks the interface, and report exhaustive finite-state verification (up to $93{,}829$ modular states and $1{,}032{,}119$ request checks) alongside saturated $64$-cluster runs in which $91.96\%$ of accepted requests are absorbed locally.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Limitator, compositional scheduling, laminar families, module replacement, exact quotient, online resource allocation, synchronous constraints.\\
+\noindent\textbf{MSC 2020:} 68W27, 93C65, 05C65, 90B35.
+
+% =============================================================================
+\section{Introduction}
+% =============================================================================
+
+A recurring bottleneck in the design of large multi-resource systems is state-space explosion.
+Classical approaches in supervisory control~\cite{RW87,MMF14}, symbolic abstraction and approximate bisimulation~\cite{GP09,Tab09}, and assume--guarantee contract theory~\cite{Ben18} typically take the physical dynamics of each subsystem as given and then search for a smaller abstraction or quotient that preserves behavioral specifications.
+Even when compositional synthesis avoids materializing the full synchronous product~\cite{MMF14}, the underlying physical realization is still treated as a passive object to be reduced after the fact.
+
+This paper develops the discrete compositional foundation of an inverted design principle, termed a \emph{Limitator}:
+\begin{quote}
+\emph{Directly design a low-dimensional task-equivalent projection and establish its dynamic closure through active local behavioral constraints.}
+\end{quote}
+Rather than accepting arbitrary physical fragmentation and paying an exponential state or communication penalty to track it, a Limitator restricts the reachable physical set $X_{\mathrm{adm}} \subseteq X$ via a local realization policy $D_L$ so that a simple quotient projection $\pi: X_{\mathrm{adm}} \twoheadrightarrow Y$ becomes \emph{exact} with respect to all future task continuations.
+In this sense, dimensionality reduction and interface compression are consequences of active constraint design, not post-hoc approximations.
+
+To test this paradigm with complete mathematical rigor---leaving no gap between conceptual intuition and formal proof---we study a clean synchronous multi-cluster resource allocation model.
+Each of $m$ physical clusters contains $N$ labeled machines of three unit slots each (equivalently capacity $6$ serving size-$2$ and size-$6$ jobs).
+Local single-slot requests consume one slot on any machine in a single cluster, while synchronous whole-machine requests on a support set $A \subseteq [m]$ require a \emph{single shared machine label} that is completely empty across every cluster $i \in A$.
+Requests arrive online, irrevocably, without migration or release.
+The same-index synchronization constraint models simultaneous slot reservation across multiple shared resources (such as synchronized time slots, frequency channels, or matched memory banks); without it, every cluster decouples trivially.
+
+\subsection{Main contributions}
+
+\begin{enumerate}
+  \item \textbf{Single-cluster Limitator and arbitrary-state laminar quotient (Proposition~\ref{prop:single} and Theorem~\ref{thm:laminar-quotient}).}
+  On a single cluster, an active \emph{fill-first} Limitator collapses the $(N+1)^2$ unconstrained Myhill--Nerode equivalence classes to the exact minimum $3N+1$ (a one-dimensional capacity projection).
+  Across $m$ clusters with any laminar synchronous family $\Hfam$ and any arbitrarily fragmented initial state $x$, the projection $\pi(x) = ((S_i)_i, (h_C)_{C \in \Hfam})$---recording per-cluster free slots $S_i$ and common empty-label counts $h_C$---is the exact suffix-language quotient ($\pi(x) = \pi(x') \iff \Rlang(x) = \Rlang(x')$), matched by an explicit \emph{least-sharing} online rule.
+
+  \item \textbf{Active prefix-alignment Limitator, laminarity dichotomy, and initialization communication (Theorems~\ref{thm:dichotomy} and~\ref{thm:comm}).}
+  Starting from empty clusters with $N \ge 2$, a zero-spare lossless online Limitator exists \emph{if and only if} $\Hfam$ is laminar.
+  When $\Hfam$ is laminar, an active \emph{prefix-alignment} Limitator maintains $h_C = \min_{i \in C} \lfloor S_i/3 \rfloor$ as an exact invariant, eliminating every interaction counter and reducing reachable equivalence classes to $(3N+1)^m$.
+  Conversely, any crossing pair $A, B \in \Hfam$ embeds a three-suffix obstruction limiting any randomized online algorithm to worst-case success at most $2/3$.
+  We further show that low state dimension does not imply low initialization cost: deciding a single joint request across two unaligned clusters with $k$ free labels each requires at least $\lceil \log_2 \binom{N}{k} \rceil$ one-way bits, explaining why active alignment from empty state is structurally essential.
+
+  \item \textbf{The Module Replacement Theorem (Theorem~\ref{thm:replacement}).}
+  Our centerpiece result lifts Limitator design from trees to \emph{arbitrary} crossing upper-level hypergraphs $\Gfam$.
+  Replace each virtual node $D$ of an arbitrary synchronous whole-machine problem by an arbitrary-size laminar sub-module (with internal local single-slot tasks and arbitrary laminar internal synchronous tasks), requiring only that cross-module tasks engage each participating module as a whole.
+  Each module $D$ exposes only a single non-decreasing integer $M_D = e_D + \max_{i \in D}(\ell_i + \lceil r_i/3 \rceil)$ to the upper layer (escalating a virtual local request only when the maximum increments) and performs \emph{deferred injective binding} from local prefix labels to actual upper-level labels.
+  We prove that this replacement \emph{exactly preserves} both offline feasibility and the existence of a lossless online strategy for every uniform spare count $s \ge 0$; hence the minimum uniform spare capacity $s_{\min}$ is an exact invariant of module replacement.
+  Moreover, inside any nested laminar realization, scalar load aggregates locally across arbitrary tree depths without altering or expanding the upper task projection (Corollary~\ref{cor:recursive}).
+
+  \item \textbf{Exact three-module crossing bound, sharp boundaries, and verification (Corollary~\ref{cor:bull}, Proposition~\ref{prop:boundary}, and Section~\ref{sec:verify}).}
+  Instantiating Theorem~\ref{thm:replacement} with the companion exact online token-coloring bound for the bull graph~\cite{Che26Bull} (resolving the open question of Milans and Wigal~\cite{MW20}) immediately yields $s_{\min}(N) = \lceil \lfloor N/2 \rfloor / 3 \rceil = \lfloor (N+4)/6 \rfloor$ for arbitrary-size three-module crossing systems.
+  We exhibit minimal two-leaf counterexamples proving that neither internal escalation prediction nor single-leaf cross-module targeting can be supported by the scalar interface $M_D$.
+  Finally, we validate every theorem against independent offline oracles (including $36{,}864$ fragmented laminar states, $228$ crossing pairs, $93{,}829$ modular states with $1{,}032{,}119$ checks, $64$-cluster saturated runs with $8.04\%$ escalation, and implicit execution up to $N = 10^{12}$).
+\end{enumerate}
+
+\subsection{Relation to prior work}
+
+When restricted to whole-machine requests from empty clusters, our synchronous conflict model coincides with the online token coloring game of Milans and Wigal~\cite{MW20} (see also incremental frequency allocation and online multicoloring~\cite{CJS13,CFL15}): laminar families correspond to forests of nested cliques (trivially perfect / cograph-like conflict structures), whereas a crossing pair with three singleton supports induces the bull graph $B$.
+Milans and Wigal~\cite[Theorem~4]{MW20} already identified the bull graph as an obstruction to zero-spare online coloring.
+Our contributions go beyond the pure graph-coloring view in four directions: (i) mixed single-slot and whole-machine capacities with active local fill-first realization; (ii) an exact suffix-language quotient for arbitrarily fragmented physical states; (iii) the separation between state dimension and initialization communication; and (iv) the Module Replacement Theorem (Theorem~\ref{thm:replacement}), which preserves exact spare capacity under \emph{arbitrary} crossing upper-level hypergraphs and establishes physical realization invariance---allowing arbitrary internal laminar realizations to be substituted underneath a fixed, low-escalation task projection.
+
+Compared with compositional supervisory control~\cite{RW87,MMF14}, which constructs conflict-equivalent abstractions of given discrete-event plant automata, our Limitator framework actively constrains the local label-selection policy so that the abstraction reduces to a single integer per module and yields exact quantitative spare-capacity invariance.
+All proofs in this paper are elementary and self-contained, relying solely on suffix languages, cut inequalities, prefix invariants, and bidirectional reductions.
+
+% =============================================================================
+\section{Model, Quotient Projections, and Single-Cluster Warm-Up}
+% =============================================================================
+
+Let $[m] = \{1, \dots, m\}$ index $m \ge 1$ physical clusters.
+Each cluster $i \in [m]$ holds $P$ machines labeled $1, \dots, P$, where $P = N + s$ comprises a nominal width promise $N \ge 1$ and $s \ge 0$ uniform spare labels.
+Each machine has $3$ unit slots.
+A \emph{physical state} is a matrix $x = (x_{i,j}) \in \{0,1,2,3\}^{m \times P}$, where $x_{i,j}$ is the number of remaining free slots on machine $j$ of cluster $i$.
+The empty initial state is $x^{\mathrm{empty}}$ with $x^{\mathrm{empty}}_{i,j} = 3$ for all $i,j$.
+
+Let $\Hfam \subseteq 2^{[m]} \setminus \{\varnothing\}$ be a fixed, known family of allowed synchronous support sets containing every singleton $\{i\}$ ($i \in [m]$).
+The finite request alphabet $\Sigma(\Hfam)$ consists of:
+\begin{itemize}
+  \item \emph{Local single-slot requests} $u_i$ ($i \in [m]$): choose any label $j \in [P]$ with $x_{i,j} \ge 1$ and decrement $x_{i,j}$ by $1$.
+  \item \emph{Synchronous whole-machine requests} $v_A$ ($A \in \Hfam$): choose a single label $j \in [P]$ satisfying $x_{i,j} = 3$ for all $i \in A$, and set $x_{i,j} \leftarrow 0$ for all $i \in A$.
+\end{itemize}
+Requests arrive sequentially one by one; each accepted request must be placed immediately and irrevocably, with no splitting, migration, or release.
+Because capacities only decrease and requests never release machines, offline feasibility of a finite request sequence $w \in \Sigma(\Hfam)^*$ depends only on its multiset of request counts, not on arrival order.
+
+\begin{definition}[Suffix language, lossless online Limitator, and exact quotient]
+\label{def:quotient}
+For a physical state $x \in \{0,1,2,3\}^{m \times P}$, let $\Rlang(x) \subseteq \Sigma(\Hfam)^*$ denote the set of all finite request sequences $w$ that admit at least one valid offline placement starting from $x$.
+\begin{enumerate}
+  \item A deterministic causal (online) strategy $\mathcal{A}$ is \emph{lossless from $x$} if $\mathcal{A}$ successfully places every sequence $w \in \Rlang(x)$ without seeing future requests.
+  \item For a width promise $N$ and uniform spare count $s \ge 0$, $\mathcal{A}$ is a \emph{lossless $(N+s)$-label online strategy} from empty state if it successfully places every sequence $w \in \Rlang(x^{\mathrm{empty}}_N)$ using $P = N + s$ labels per cluster (where $x^{\mathrm{empty}}_N$ denotes the $N$-label empty state).
+  Let $s_{\min}(\Hfam, N)$ denote the smallest integer $s \ge 0$ for which such a strategy exists.
+  \item A map $\pi: X_{\mathrm{adm}} \twoheadrightarrow Y$ on an admissible state set $X_{\mathrm{adm}}$ is an \emph{exact suffix quotient} if $\pi(x) = \pi(x') \iff \Rlang(x) = \Rlang(x')$ for all $x, x' \in X_{\mathrm{adm}}$, and a \emph{Limitator} $(L, D_L)$ is a local placement policy $D_L$ keeping trajectories inside $X_{\mathrm{adm}}$ such that $\pi$ closes dynamically under every legal request.
+\end{enumerate}
+\end{definition}
+
+Note the strict distinction between the two quantifiers in Definition~\ref{def:quotient}: condition~(1) benchmarks against the \emph{exact offline residual language} $\Rlang(x)$ of the current physical state $x$, whereas condition~(2) benchmarks against the \emph{original width-$N$ offline promise} $\Rlang(x^{\mathrm{empty}}_N)$ while permitting $s$ spare labels at runtime.
+Theorems~\ref{thm:laminar-quotient} and~\ref{thm:dichotomy} establish condition~(1) with $s = 0$, while Theorem~\ref{thm:replacement} and Corollary~\ref{cor:bull} govern condition~(2) for all $s \ge 0$.
+
+As a warm-up illustrating active constraint design on $m = 1$ cluster, observe that an unconstrained cluster of $N$ machines admits $(N+1)^2$ distinct suffix languages indexed by $(S, F)$, where $S = \sum_{j=1}^N x_{1,j}$ is total free slots and $F = |\{j : x_{1,j} = 3\}|$ is the count of empty machines.
+
+\begin{proposition}[Single-cluster Limitator and size-4 obstruction]
+\label{prop:single}
+For $m = 1$ cluster with $N$ machines of $3$ slots each and request alphabet $\{u_1, v_{\{1\}}\}$:
+\begin{enumerate}
+  \item The \emph{fill-first} Limitator---placing $u_1$ onto a partially filled machine ($x_{1,j} \in \{1,2\}$) whenever one exists---maintains the exact invariant $F = \lfloor S/3 \rfloor$ from empty state.
+  Consequently, $\pi(x) = S \in \{0, \dots, 3N\}$ is a one-dimensional exact suffix quotient with dynamics $S' = S - 1$ (for $u_1$) and $S' = S - 3$ (for $v_{\{1\}}$), collapsing $(N+1)^2$ unconstrained classes to the exact minimum $3N+1$.
+  \item If a third request type $w_1$ consuming $2$ contiguous slots on a single machine (size-$4$ in capacity-$6$ units) is added at $N = 2$, then no zero-spare deterministic online strategy is lossless, and every randomized online strategy has worst-case success probability at most $1/2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), starting from $F = N = \lfloor 3N/3 \rfloor$, a request $u_1$ consumes a partial machine whenever $S \not\equiv 0 \pmod 3$, leaving $F$ unchanged while $\lfloor (S-1)/3 \rfloor = \lfloor S/3 \rfloor$; when $S = 3F$, $u_1$ opens one empty machine, giving $F' = F - 1 = \lfloor (3F-1)/3 \rfloor$.
+A request $v_{\{1\}}$ reduces $S$ by $3$ and $F$ by $1$, preserving $F' = \lfloor S'/3 \rfloor$.
+Offline feasibility of $(r_1, k_1)$ requires $r_1 + 3k_1 \le S$ and $k_1 \le F$, and under $F = \lfloor S/3 \rfloor$ the second inequality is implied by the first; distinct $S$ are separated by $u_1^S$.
+
+For (2), let $N = 2$ and present the prefix $(u_1, u_1)$.
+If the online algorithm places both $u_1$ jobs on the same machine, then the offline-feasible suffix $(w_1, w_1)$ fails (only one machine has $\ge 2$ free slots).
+If it places them on different machines, then the offline-feasible suffix $(v_{\{1\}})$ fails (no empty machine remains).
+By Yao's minimax principle, any randomized strategy fails at least one of these two suffixes with probability at least $1/2$.
+\end{proof}
+
+% =============================================================================
+\section{Arbitrary-State Exact Suffix Quotient for Laminar Families}
+% =============================================================================
+
+A family $\Hfam \subseteq 2^{[m]} \setminus \{\varnothing\}$ is \emph{laminar} if for every $A, B \in \Hfam$, either $A \cap B = \varnothing$, $A \subseteq B$, or $B \subseteq A$.
+Because $\Hfam$ contains all singletons $\{i\}$, a laminar family $\Hfam$ is a rooted forest on $[m]$ and contains at most $m - 1$ non-singleton sets.
+
+For any physical state $x \in \{0,1,2,3\}^{m \times N}$ (allowing arbitrary prior fragmentation), define
+\[
+  S_i(x) = \sum_{j=1}^N x_{i,j}, \qquad
+  F_i(x) = \{j \in [N] : x_{i,j} = 3\}, \qquad
+  I_C(x) = \bigcap_{i \in C} F_i(x), \qquad
+  h_C(x) = |I_C(x)|,
+\]
+and define the quotient projection
+\begin{equation}
+  \pi(x) = \big((S_i(x))_{i \in [m]},\, (h_C(x))_{C \in \Hfam}\big).
+  \label{eq:proj}
+\end{equation}
+
+\begin{theorem}[Exact suffix quotient for laminar families]
+\label{thm:laminar-quotient}
+Let $\Hfam$ be a laminar family containing all singletons, and let $x \in \{0,1,2,3\}^{m \times N}$ be any physical state.
+For any finite request sequence $w \in \Sigma(\Hfam)^*$ containing $r_i$ copies of $u_i$ ($i \in [m]$) and $k_A$ copies of $v_A$ ($A \in \Hfam$), the following three statements are equivalent:
+\begin{enumerate}
+  \item $w \in \Rlang(x)$ (i.e., $w$ is offline feasible from $x$);
+  \item the capacity and cut inequalities hold:
+  \begin{equation}
+    r_i + 3 \sum_{A \in \Hfam:\, i \in A} k_A \le S_i(x) \quad (\forall i \in [m]),
+    \qquad
+    \sum_{A \in \Hfam:\, C \subseteq A} k_A \le h_C(x) \quad (\forall C \in \Hfam);
+    \label{eq:cuts}
+  \end{equation}
+  \item the explicit causal \emph{least-sharing} policy below successfully places $w$ from $x$.
+\end{enumerate}
+Moreover, $\pi(x) = \pi(x')$ if and only if $\Rlang(x) = \Rlang(x')$, so~\eqref{eq:proj} is the exact Myhill--Nerode suffix quotient of the entire physical state space $\{0,1,2,3\}^{m \times N}$.
+\end{theorem}
+
+\begin{proof}
+\emph{$(3) \implies (1)$} is immediate.
+
+\emph{$(1) \implies (2)$.}
+The first inequality in~\eqref{eq:cuts} follows from slot conservation in each cluster $i$.
+For the second inequality, any placement of a request $v_A$ with $C \subseteq A$ must consume a machine label $j$ that is completely empty in every $i \in A \supseteq C$, hence $j \in I_C(x)$, and distinct requests with $C \subseteq A$ must consume distinct labels in $I_C(x)$.
+
+\emph{$(2) \implies (3)$ (Least-sharing realization and closed-form quotient update).}
+We define the causal \emph{least-sharing} policy as follows:
+\begin{itemize}
+  \item On arrival of $v_A$: reject if $h_A = 0$.
+  Otherwise, because $\Hfam$ is laminar, the strict ancestors $\{C \in \Hfam : A \subsetneq C\}$ form a chain under inclusion, so their intersection sets are nested ($I_A \supseteq I_{C_1} \supseteq \cdots \supseteq I_{C_q}$) and $h_A \ge h_{C_1} \ge \cdots \ge h_{C_q}$.
+  If there exists a strict ancestor $C \supsetneq A$ with $h_C < h_A$, let $C_0$ be the inclusion-minimal such ancestor; then $I_{C_0} \subsetneq I_A$, and we pick any label $j \in I_A \setminus I_{C_0}$.
+  If no such ancestor exists, pick any $j \in I_A$.
+  \item On arrival of $u_i$: reject if $S_i = 0$.
+  Notice that $S_i = 3 h_{\{i\}} + p_i$, where $p_i$ is the total number of free slots on partially filled machines ($x_{i,j} \in \{1,2\}$).
+  Hence a partially filled machine exists in cluster $i$ \emph{if and only if} $S_i > 3 h_{\{i\}}$.
+  If $S_i > 3 h_{\{i\}}$, place $u_i$ on any partially filled machine in cluster $i$.
+  If $S_i = 3 h_{\{i\}}$ (so $h_{\{i\}} \ge 1$), open a fresh empty machine $j \in F_i$ chosen by the $v_{\{i\}}$ least-sharing rule above.
+\end{itemize}
+
+We first verify that this choice induces a deterministic closed-form transition on $\pi(x)$.
+For $v_A$, set $b = h_A - 1$.
+Every cluster $i \in A$ loses $3$ slots ($S'_i = S_i - 3$) and removes $j$ from $F_i$.
+By laminarity, every $C \in \Hfam$ falls into one of three disjoint cases:
+\begin{itemize}
+  \item $C \cap A = \varnothing$: no $F_i$ ($i \in C$) changes, so $h'_C = h_C$.
+  \item $C \subsetneq A$: $j \in I_A \subseteq I_C$ is removed from every $F_i$ ($i \in C$), so $h'_C = h_C - 1$.
+  \item $A \subseteq C$: if $h_C = h_A$, then $I_C \subseteq I_A$ and $|I_C| = |I_A|$ force $I_C = I_A$, so $j \in I_C$ is removed and $h'_C = h_A - 1 = \min(h_C, b)$.
+  If $h_C < h_A$, then minimality of $C_0$ yields $C_0 \subseteq C$, hence $I_C \subseteq I_{C_0}$; since $j \notin I_{C_0}$, we have $j \notin I_C$, so $I_C$ is untouched and $h'_C = h_C = \min(h_C, b)$.
+\end{itemize}
+Thus $v_A$ updates the intersection counts exactly by
+\begin{equation}
+  h'_C = \begin{cases}
+    h_C - 1, & C \subsetneq A, \\
+    \min(h_C, b), & A \subseteq C, \\
+    h_C, & C \cap A = \varnothing.
+  \end{cases}
+  \label{eq:h-update}
+\end{equation}
+For $u_i$, set $b = \min(h_{\{i\}}, \lfloor (S_i - 1)/3 \rfloor)$ and $S'_i = S_i - 1$.
+If $S_i > 3 h_{\{i\}}$, then $b = h_{\{i\}}$, no $F_i$ changes, and $\min(h_C, h_{\{i\}}) = h_C$ for all $C \supseteq \{i\}$.
+If $S_i = 3 h_{\{i\}}$, then $b = h_{\{i\}} - 1$, and the least-sharing choice on $A = \{i\}$ again yields~\eqref{eq:h-update} (with the first branch vacuous since $A = \{i\}$ has no proper subsets).
+
+Now prove $(2) \implies (3)$ by induction on $|w|$.
+The empty word is trivial.
+Suppose $w$ satisfies~\eqref{eq:cuts} and begins with a request $e$; let $w'$ be the remaining suffix with counts $(r'_i, k'_A)$.
+\begin{itemize}
+  \item If $e = v_A$: then $k_A \ge 1$, so $h_A \ge 1$ by~\eqref{eq:cuts} and $v_A$ is accepted.
+  After execution, both sides of the capacity inequality decrease by $3$ for $i \in A$ and stay unchanged for $i \notin A$.
+  For the cut inequalities: if $C \cap A = \varnothing$, both sides are unchanged; if $C \subseteq A$, both sides decrease by $1$; if $A \subsetneq C$ and $h'_C < h_C$, then $h_C = h_A$ and $h'_C = h_A - 1$.
+  Because every $A' \supseteq C$ satisfies $A' \supseteq A$ and $A' \neq A$,
+  \[
+    \sum_{A' \supseteq C} k'_{A'}
+    = \sum_{A' \supseteq C} k_{A'}
+    \le \left(\sum_{A' \supseteq A} k_{A'}\right) - k_A
+    \le h_A - 1 = h'_C.
+  \]
+  \item If $e = u_i$: then $r_i \ge 1$, so $S_i \ge 1$ and $u_i$ is accepted.
+  Capacity inequalities remain valid because $r'_i = r_i - 1$ and $S'_i = S_i - 1$.
+  An intersection bound $h'_C$ can drop only when $S_i = 3 h_{\{i\}}$ and $C \supseteq \{i\}$ with $h'_C = \lfloor (S_i - 1)/3 \rfloor$.
+  Then the updated capacity inequality at cluster $i$ yields
+  \[
+    3 \sum_{A' \supseteq C} k'_{A'}
+    \le 3 \sum_{A' \ni i} k'_{A'}
+    \le r'_i + 3 \sum_{A' \ni i} k'_{A'}
+    \le S_i - 1
+    \implies
+    \sum_{A' \supseteq C} k'_{A'} \le \left\lfloor \frac{S_i - 1}{3} \right\rfloor = h'_C.
+  \]
+\end{itemize}
+Hence $w'$ satisfies~\eqref{eq:cuts} from the successor state $x'$, completing the induction.
+
+\emph{Exactness of the quotient.}
+Equivalence $(1) \iff (2)$ implies $\pi(x) = \pi(x') \implies \Rlang(x) = \Rlang(x')$.
+Conversely, if $\Rlang(x) = \Rlang(x')$, then $S_i(x) = \max\{r \ge 0 : u_i^r \in \Rlang(x)\} = S_i(x')$ for every $i \in [m]$, and $h_C(x) = \max\{k \ge 0 : v_C^k \in \Rlang(x)\} = h_C(x')$ for every $C \in \Hfam$, giving $\pi(x) = \pi(x')$.
+\end{proof}
+
+% =============================================================================
+\section{Active Prefix-Alignment Limitator, Laminarity Dichotomy, and Initialization Communication}
+% =============================================================================
+
+Theorem~\ref{thm:laminar-quotient} shows that an arbitrarily fragmented state on a laminar family requires up to $m - 1$ non-singleton intersection counters $h_C$ in addition to $(S_i)_{i \in [m]}$.
+We now show that when clusters start empty, an active Limitator eliminates \emph{every} interaction counter if and only if $\Hfam$ is laminar.
+
+\begin{theorem}[Laminarity dichotomy for zero-spare lossless composition]
+\label{thm:dichotomy}
+Suppose all $m$ clusters start empty with $N \ge 2$ machines per cluster and $s = 0$ spare labels.
+Then there exists a lossless deterministic online strategy for $\Hfam$ if and only if $\Hfam$ is laminar.
+Specifically:
+\begin{enumerate}
+  \item \textbf{(Sufficiency via active prefix alignment.)}
+  If $\Hfam$ is laminar, an active \emph{prefix-alignment Limitator} maintains the exact invariant
+  \begin{equation}
+    h_C(x) = \min_{i \in C} \left\lfloor \frac{S_i(x)}{3} \right\rfloor
+    \qquad (\forall C \in \Hfam),
+    \label{eq:aligned}
+  \end{equation}
+  so the cut inequalities in~\eqref{eq:cuts} are redundant, the upper layer tracks only the $m$ local capacities $(S_1, \dots, S_m)$, and the number of reachable equivalence classes is exactly $(3N+1)^m$.
+  \item \textbf{(Necessity via crossing obstruction.)}
+  If $\Hfam$ is not laminar, then even with full physical-state observability, no deterministic online strategy is lossless and every randomized online strategy has worst-case success probability at most $2/3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  cluster/.style={circle, draw=black!75, fill=black!5, minimum size=22pt, font=\small\bfseries},
+  setbox/.style={rounded corners=8pt, line width=1pt}
+]
+  % Left: Laminar family
+  \node[font=\small\bfseries] at (-4.1, 1.85) {(a) Laminar family $\Hfam$};
+  \node[cluster] (l1) at (-5.6, 0.35) {$1$};
+  \node[cluster] (l2) at (-4.3, 0.35) {$2$};
+  \node[cluster] (l3) at (-2.7, 0.35) {$3$};
+  \draw[setbox, draw=teal!80!black, fill=teal!6] (-6.15,-0.25) rectangle (-3.75,0.95);
+  \node[font=\footnotesize, teal!80!black] at (-4.95, 1.13) {$A$};
+  \draw[setbox, draw=blue!70!black] (-6.35,-0.45) rectangle (-2.10,1.35);
+  \node[font=\footnotesize, blue!70!black] at (-2.55, 1.15) {$C$};
+  \node[font=\footnotesize, align=center, text=black!75] at (-4.1, -0.95)
+    {Shortest free list is a prefix\\ $h_C = \min_{i \in C} \lfloor S_i/3 \rfloor$, $s_{\min} = 0$};
+
+  % Right: Crossing pair
+  \node[font=\small\bfseries] at (2.8, 1.85) {(b) Crossing pair $A, B \in \Hfam$};
+  \node[cluster] (rx) at (1.0, 0.35) {$x$};
+  \node[cluster] (ry) at (2.8, 0.35) {$y$};
+  \node[cluster] (rz) at (4.6, 0.35) {$z$};
+  \draw[setbox, draw=red!75!black, fill=red!6] (0.45,-0.22) rectangle (3.35,0.98);
+  \node[font=\footnotesize, red!75!black] at (1.0, 1.18) {$A$};
+  \draw[setbox, draw=orange!85!black, fill=orange!6, fill opacity=0.45] (2.25,-0.32) rectangle (5.15,0.88);
+  \node[font=\footnotesize, orange!80!black] at (4.6, 1.12) {$B$};
+  \node[font=\footnotesize, align=center, text=black!75] at (2.8, -0.95)
+    {Prefix $v_{\{x\}}^{N-1} v_{\{z\}}^{N-1} v_{\{y\}}^{N-2}$\\3 suffixes: $(v_A,v_B)$, $(v_{\{y\}},v_A)$, $(v_{\{y\}},v_B)$};
+\end{tikzpicture}
+\caption{Laminarity dichotomy (Theorem~\ref{thm:dichotomy}): nested laminar supports preserve a common free-label prefix with zero spares, whereas any crossing pair embeds three representatives $x \in A \setminus B$, $y \in A \cap B$, $z \in B \setminus A$ creating an irreducible three-suffix conflict.}
+\label{fig:obstruction}
+\end{figure}
+
+\begin{proof}
+\emph{Part 1 (Sufficiency).}
+Maintain for each cluster $i \in [m]$ its list $L_i$ of completely empty machine labels in strictly ascending order, initialized to $(1, 2, \dots, N)$, together with at most one partially filled machine (fill-first).
+The active \emph{prefix-alignment Limitator} executes as follows:
+\begin{itemize}
+  \item For $u_i$ with $S_i > 0$: if $S_i \not\equiv 0 \pmod 3$, use the existing partially filled machine (leaving all $L_k$ unchanged).
+  Otherwise ($S_i \equiv 0 \pmod 3$), select $j = \max(L_i)$ (the last element of $L_i$), remove $j$ from $L_i$, and record $j$ as the partially filled machine of cluster $i$.
+  \item For $v_A$ with $\min_{i \in A} |L_i| > 0$: pick any $i^* \in \arg\min_{i \in A} |L_i|$, select $j = \max(L_{i^*})$, and remove $j$ from $L_i$ for every $i \in A$.
+\end{itemize}
+
+We prove by induction on steps the following \emph{Prefix Invariant}:
+\begin{quote}
+\emph{For every $C \in \Hfam$, every minimum-length list in $\{L_i : i \in C\}$ is a prefix of $L_k$ for all $k \in C$ (in particular, all shortest lists in $C$ are identical).}
+\end{quote}
+Initially $L_i = (1, \dots, N)$ for all $i$, so the invariant holds.
+Suppose it holds before a step that removes $j = \max(L_{i^*})$ from $L_i$ for all $i \in A$ (taking $A = \{i\}$ when $u_i$ opens a fresh machine).
+First, because $L_{i^*}$ is a prefix of $L_i$ for every $i \in A$, we have $j \in L_i$ for all $i \in A$, so the removal is valid.
+Now check the invariant for an arbitrary $C \in \Hfam$:
+\begin{itemize}
+  \item \emph{Case 1 ($C \cap A = \varnothing$).} No list in $C$ changes.
+  \item \emph{Case 2 ($C \subseteq A$).} Let $L_p$ be a shortest list in $C$ before the step.
+  Because $p \in C \subseteq A$ and $i^* \in \arg\min_{i \in A} |L_i|$, we have $|L_{i^*}| \le |L_p|$, and $L_{i^*}$ is a prefix of $L_p$, which in turn is a prefix of every $L_k$ ($k \in C$).
+  Hence $j = \max(L_{i^*})$ occupies the exact same index $|L_{i^*}| \le |L_p|$ inside $L_p$ and inside every $L_k$ ($k \in C$).
+  Deleting this common element from all lists in $C$ preserves both length order and the prefix relation, so $L'_p$ remains a shortest list in $C$ and a prefix of every $L'_k$ ($k \in C$).
+  \item \emph{Case 3 ($A \subsetneq C$).} Let $L_q$ be a shortest list in $C$ before the step; then $L_q$ is a prefix of $L_{i^*}$, so $|L_q| \le |L_{i^*}|$.
+  \begin{itemize}
+    \item If $|L_q| < |L_{i^*}|$, then necessarily $q \in C \setminus A$ (otherwise $i^*$ would not minimize length in $A$).
+    Because lists are strictly ascending and $L_q$ is a proper prefix of $L_{i^*}$, every element of $L_q$ is strictly smaller than $j = \max(L_{i^*})$.
+    Removing $j$ from $L_i$ ($i \in A$) leaves the initial prefix $L_q$ of every $L_i$ ($i \in A$) untouched and leaves $|L'_i| \ge |L_{i^*}| - 1 \ge |L_q|$, while $L'_q = L_q$ is unchanged.
+    Thus $L_q$ remains a shortest list in $C$ and a prefix of every $L'_k$ ($k \in C$).
+    \item If $|L_q| = |L_{i^*}|$, then $L_q = L_{i^*}$ and $j = \max(L_q)$ is the last element of the common prefix $L_q$.
+    Deleting $j$ from every $L_i$ ($i \in A$) yields $L'_{i^*} = L_q \setminus \{j\}$ of length $|L_q| - 1$, which is a prefix of $L'_k$ for every $k \in A$ and also a proper prefix of $L'_k = L_k$ for every $k \in C \setminus A$.
+    Hence $L'_{i^*}$ is a shortest list in $C$ and a prefix of all $L'_k$ ($k \in C$).
+  \end{itemize}
+\end{itemize}
+By induction, the Prefix Invariant holds at every step.
+Consequently, $I_C = \bigcap_{i \in C} L_i$ equals the shortest list in $C$, whose length is $\min_{i \in C} |L_i| = \min_{i \in C} \lfloor S_i/3 \rfloor$ (by the fill-first local invariant $|L_i| = \lfloor S_i/3 \rfloor$).
+This proves~\eqref{eq:aligned}.
+In~\eqref{eq:cuts}, for every $C \in \Hfam$ and every $i \in C$,
+\[
+  3 \sum_{A \supseteq C} k_A \le 3 \sum_{A \ni i} k_A \le r_i + 3 \sum_{A \ni i} k_A \le S_i
+  \implies \sum_{A \supseteq C} k_A \le \min_{i \in C} \left\lfloor \frac{S_i}{3} \right\rfloor = h_C,
+\]
+so the cut inequalities are automatically implied by the $m$ capacity inequalities, and the policy never rejects an offline-feasible request.
+Every tuple $(S_1, \dots, S_m) \in \{0, \dots, 3N\}^m$ is reachable by sequences of $u_i$ and separated by $u_i^{S_i}$, giving exactly $(3N+1)^m$ reachable equivalence classes.
+
+\emph{Part 2 (Necessity).}
+Suppose $A, B \in \Hfam$ cross: $A \cap B \neq \varnothing$, $A \setminus B \neq \varnothing$, and $B \setminus A \neq \varnothing$.
+Pick $x \in A \setminus B$, $y \in A \cap B$, and $z \in B \setminus A$ (Figure~\ref{fig:obstruction}(b)), leaving all other clusters idle.
+Present the common prefix $v_{\{x\}}^{N-1} v_{\{z\}}^{N-1} v_{\{y\}}^{N-2}$ (valid since $N \ge 2$).
+After this prefix, clusters $x$ and $z$ each have one free label remaining, while cluster $y$ has two free labels remaining.
+Consider the three continuations:
+\[
+  \tau_1 = (v_A, v_B), \qquad
+  \tau_2 = (v_{\{y\}}, v_A), \qquad
+  \tau_3 = (v_{\{y\}}, v_B).
+\]
+Each of $\tau_1, \tau_2, \tau_3$ is offline feasible from empty state (for $\tau_1$, assign distinct labels $1, 2$ to $v_A, v_B$ and fill the prefix in the remaining labels; for $\tau_2$, assign label $1$ to $v_A$, label $2$ to $v_{\{y\}}$, and avoid label $1$ in $v_{\{x\}}^{N-1}$; symmetrically for $\tau_3$).
+Now fix any deterministic online strategy:
+\begin{itemize}
+  \item If after the prefix the single free labels at $x$ and $z$ coincide, then $\tau_1 = (v_A, v_B)$ must fail (since $v_A$ and $v_B$ both use cluster $y$ and thus require two distinct labels).
+  \item If the single free labels at $x$ and $z$ are distinct---say $\ell_x \neq \ell_z$---then on the common next request $v_{\{y\}}$ of $\tau_2$ and $\tau_3$, cluster $y$ has only two free labels and must consume one of them, leaving a single free label at $y$, which cannot equal both $\ell_x$ and $\ell_z$; hence at least one of $\tau_2$ and $\tau_3$ fails.
+\end{itemize}
+Thus every deterministic strategy succeeds on at most $2$ of the $3$ continuations.
+By Yao's minimax principle, every randomized strategy has worst-case success probability at most $2/3$.
+(At $N = 1$, label choice is trivial, so $N \ge 2$ is sharp.)
+\end{proof}
+
+\begin{remark}[Stronger pairwise-intersection counterexample]
+For $m = 3$ with $A = \{x, y\}$ and $B = \{y, z\}$ at $N = 2$, compare the two states where $F_y = \{1, 2\}$, $F_x = \{1\}$, and $F_z = \{1\}$ versus $F_z = \{2\}$.
+Both states have identical local capacities and identical pairwise intersections $h_A = h_B = 1$, yet $(v_A, v_B)$ is feasible only in the second state.
+Measuring the triple intersection $|F_x \cap F_y \cap F_z|$ distinguishes these two states, but Part~2 of Theorem~\ref{thm:dichotomy} shows that even full physical observability cannot resolve crossing conflicts without spare labels or lookahead.
+\end{remark}
+
+A subtle pitfall in abstraction theory is equating \emph{low state dimension} with \emph{low communication cost}.
+Even though $h_C$ in Theorem~\ref{thm:laminar-quotient} is a single integer, discovering it from unaligned arbitrary physical states is expensive:
+
+\begin{theorem}[Initialization communication lower bound vs. state dimension]
+\label{thm:comm}
+Consider two clusters with $N$ machines each, holding arbitrary unaligned subsets $F_1, F_2 \subseteq [N]$ of $k$ empty machines ($1 \le k \le N/2$) and no shared history.
+\begin{enumerate}
+  \item Any deterministic one-way protocol in which Cluster~1 sends a single fixed-length message to Cluster~2 so that Cluster~2 can decide exactly whether $v_{\{1,2\}}$ is feasible (i.e., whether $F_1 \cap F_2 \neq \varnothing$) requires at least $\lceil \log_2 \binom{N}{k} \rceil$ bits (tight by indexing $F_1$).
+  For $k = \lfloor N/2 \rfloor$, this initialization cost grows linearly as $\Theta(N)$ bits.
+  \item Across $m$ clusters ($m$ even) partitioned into $m/2$ disjoint pairs $\{2r-1, 2r\} \in \Hfam$, holding $k = \lfloor N/2 \rfloor$ empty machines per cluster (all other machines full) produces at least $(k+1)^{m/2}$ distinct suffix languages sharing the exact same local capacity vector $(S_1, \dots, S_m)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), suppose two distinct $k$-element subsets $F_1 \neq F'_1 \subseteq [N]$ produce the same message from Cluster~1.
+Pick $a \in F_1 \setminus F'_1$.
+Because $|[N] \setminus F'_1| = N - k \ge k$, we can choose a $k$-element subset $F_2 \subseteq [N] \setminus F'_1$ containing $a$.
+Then $a \in F_1 \cap F_2 \neq \varnothing$ whereas $F'_1 \cap F_2 = \varnothing$, so Cluster~2 receives the same message on opposite instances, a contradiction.
+Hence all $\binom{N}{k}$ subsets must map to distinct messages, requiring $\lceil \log_2 \binom{N}{k} \rceil$ bits.
+
+For (2), each disjoint pair $\{2r-1, 2r\}$ can independently realize any intersection size $h_{\{2r-1, 2r\}} \in \{0, 1, \dots, k\}$ while maintaining $S_i = 3k$ on every cluster, giving $(k+1)^{m/2}$ distinct projections in Theorem~\ref{thm:laminar-quotient} and hence $(k+1)^{m/2}$ distinct suffix languages.
+\end{proof}
+
+Theorem~\ref{thm:comm} clarifies the true role of the active Limitator in Theorem~\ref{thm:dichotomy}: starting from empty state and actively enforcing prefix alignment eliminates not only $(m-1)$ interaction counters, but also the $\Theta(N)$-bit initialization tax of discovering unknown label overlaps.
+
+% =============================================================================
+\section{The Module Replacement Theorem}
+% =============================================================================
+
+Theorem~\ref{thm:dichotomy} shows that zero-spare lossless composition fails as soon as two synchronous tasks cross.
+In realistic multi-resource architectures, however, crossing interactions typically occur only at a coarse macro-level (e.g., among a few zones or service tiers), while each macro-node expands into a large hierarchical cluster tree.
+We now prove that \emph{every} virtual node of an \emph{arbitrary} crossing upper-level synchronous problem can be replaced by an arbitrary-size laminar Limitator sub-module with \emph{zero increase} in the required uniform spare capacity $s_{\min}$.
+
+\subsection{Modular expansion and single-scalar upload interface}
+
+Fix an \emph{upper-level virtual problem} defined on $M$ virtual nodes $\mathcal{D} = \{D_1, \dots, D_M\}$ by an arbitrary synchronous whole-machine family $\Gfam \subseteq 2^{\mathcal{D}} \setminus \{\varnothing\}$ containing all singletons $\{D\}$ ($D \in \mathcal{D}$).
+Notice that $\Gfam$ need \emph{not} be laminar: its cross-module support sets may intersect arbitrarily.
+
+Now form the \emph{expanded physical system} by replacing each virtual node $D \in \mathcal{D}$ with a finite nonempty set of physical clusters (also denoted $D$, pairwise disjoint across $D \in \mathcal{D}$), equipped with an internal laminar synchronous family $\Hfam_D \subseteq 2^D \setminus \{\varnothing\}$ containing all singletons $\{i\}$ ($i \in D$).
+Let $V = \bigsqcup_{D \in \mathcal{D}} D$ be the set of all physical leaf clusters.
+The allowed physical requests are:
+\begin{enumerate}
+  \item \emph{Cross-module synchronous whole-machine requests} $v_{\tilde{S}}$ for each non-singleton $S \in \Gfam$, where $\tilde{S} = \bigcup_{D \in S} D$: every leaf cluster in every participating module $D \in S$ must simultaneously consume the same empty machine label (the \emph{whole-module participation} condition).
+  \item \emph{Internal laminar whole-machine requests} $v_A$ for each $D \in \mathcal{D}$ and $A \in \Hfam_D$.
+  \item \emph{Internal local single-slot requests} $u_i$ for each $D \in \mathcal{D}$ and $i \in D$.
+\end{enumerate}
+All physical leaf clusters start empty with nominal width promise $N \ge 1$ and online palette $P = N + s$ ($s \ge 0$), following the architecture illustrated in Figure~\ref{fig:architecture}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  vnode/.style={rectangle, rounded corners=6pt, draw=blue!75!black, fill=blue!7, minimum width=2.2cm, minimum height=0.85cm, font=\small\bfseries},
+  leaf/.style={circle, draw=teal!80!black, fill=teal!8, minimum size=17pt, font=\scriptsize\bfseries, inner sep=1pt},
+  modbox/.style={rectangle, rounded corners=8pt, draw=teal!75!black, dashed, line width=0.9pt, fill=teal!3},
+  arr/.style={->, line width=1pt}
+]
+  % Upper crossing hypergraph
+  \node[font=\small\bfseries, text=blue!75!black] at (0, 4.30) {Arbitrary Crossing Upper-Level Hypergraph $\Gfam$};
+  \node[vnode] (D1) at (-4.3, 2.55) {Virtual $D_1$};
+  \node[vnode] (D2) at ( 0.0, 2.55) {Virtual $D_2$};
+  \node[vnode] (D3) at ( 4.3, 2.55) {Virtual $D_3$};
+
+  \draw[line width=1.1pt, red!75!black] (D1.east) -- node[above, font=\scriptsize\bfseries, red!75!black] {cross $v_S$} (D2.west);
+  \draw[line width=1.1pt, orange!85!black] (D2.east) -- node[above, font=\scriptsize\bfseries, orange!80!black] {cross $v_{S'}$} (D3.west);
+  \draw[line width=1.0pt, purple!75!black, bend left=15] (D1.north) to node[above, font=\scriptsize] {arbitrary crossing $S'' \in \Gfam$} (D3.north);
+
+  % Module D1 internal laminar tree
+  \node[leaf] (a1) at (-5.3, -0.55) {$1$};
+  \node[leaf] (a2) at (-4.3, -0.55) {$2$};
+  \node[leaf] (a3) at (-3.3, -0.55) {$3$};
+  \node[font=\scriptsize, teal!80!black] (r1) at (-4.3, 0.45) {Laminar Limitator $\Hfam_{D_1}$};
+  \draw[teal!70!black] (r1.south) -- (a1.north);
+  \draw[teal!70!black] (r1.south) -- (a2.north);
+  \draw[teal!70!black] (r1.south) -- (a3.north);
+  \begin{scope}[on background layer]
+    \node[modbox, fit=(a1)(a3)(r1), inner sep=6pt, label={[font=\scriptsize\bfseries, teal!80!black]below:Module $D_1$}] (M1) {};
+  \end{scope}
+
+  % Module D2 internal laminar tree
+  \node[leaf] (b1) at (-1.0, -0.55) {$1$};
+  \node[leaf] (b2) at ( 0.0, -0.55) {$2$};
+  \node[leaf] (b3) at ( 1.0, -0.55) {$3$};
+  \node[font=\scriptsize, teal!80!black] (r2) at (0.0, 0.45) {Laminar Limitator $\Hfam_{D_2}$};
+  \draw[teal!70!black] (r2.south) -- (b1.north);
+  \draw[teal!70!black] (r2.south) -- (b2.north);
+  \draw[teal!70!black] (r2.south) -- (b3.north);
+  \begin{scope}[on background layer]
+    \node[modbox, fit=(b1)(b3)(r2), inner sep=6pt, label={[font=\scriptsize\bfseries, teal!80!black]below:Module $D_2$}] (M2) {};
+  \end{scope}
+
+  % Module D3 internal laminar tree
+  \node[leaf] (c1) at (3.3, -0.55) {$1$};
+  \node[leaf] (c2) at (4.3, -0.55) {$2$};
+  \node[leaf] (c3) at (5.3, -0.55) {$3$};
+  \node[font=\scriptsize, teal!80!black] (r3) at (4.3, 0.45) {Laminar Limitator $\Hfam_{D_3}$};
+  \draw[teal!70!black] (r3.south) -- (c1.north);
+  \draw[teal!70!black] (r3.south) -- (c2.north);
+  \draw[teal!70!black] (r3.south) -- (c3.north);
+  \begin{scope}[on background layer]
+    \node[modbox, fit=(c1)(c3)(r3), inner sep=6pt, label={[font=\scriptsize\bfseries, teal!80!black]below:Module $D_3$}] (M3) {};
+  \end{scope}
+
+  % Bidirectional scalar upload / deferred binding arrows
+  \foreach \m/\d in {M1/D1, M2/D2, M3/D3} {
+    \draw[arr, blue!75!black] ([xshift=-0.35cm]\m.north) -- node[left, font=\scriptsize, align=right] {upload\\ $\Delta M_D = 1$} ([xshift=-0.35cm]\d.south);
+    \draw[arr, teal!80!black] ([xshift=0.35cm]\d.south) -- node[right, font=\scriptsize, align=left] {bind\\ $\beta_D(P{-}t)\mapsto k$} ([xshift=0.35cm]\m.north);
+  }
+\end{tikzpicture}
+\caption{Compositional Limitator architecture (Theorem~\ref{thm:replacement}). Each virtual node $D$ of an arbitrary crossing upper-level hypergraph $\Gfam$ expands into an arbitrary-size laminar Limitator sub-module. Only requests incrementing $M_D = e_D + K_D$ escalate upward; the upper controller returns an actual label $k$, lazily bound to the fresh root prefix label $P - t$ via $\beta_D$.}
+\label{fig:architecture}
+\end{figure}
+
+Along any prefix of a physical request sequence $\sigma$, define for each module $D \in \mathcal{D}$:
+\begin{itemize}
+  \item $e_D(\sigma)$: the number of cross-module requests $v_{\tilde{S}}$ in $\sigma$ with $D \in S$;
+  \item $\ell_i(\sigma)$: the number of internal whole-machine requests $v_A$ ($A \in \Hfam_D$) in $\sigma$ with $i \in A$;
+  \item $r_i(\sigma)$: the number of internal single-slot requests $u_i$ in $\sigma$;
+  \item the \emph{internal peak load} and \emph{total scalar module load}:
+  \begin{equation}
+    K_D(\sigma) = \max_{i \in D} \left( \ell_i(\sigma) + \left\lceil \frac{r_i(\sigma)}{3} \right\rceil \right),
+    \qquad
+    M_D(\sigma) = e_D(\sigma) + K_D(\sigma).
+    \label{eq:upload}
+  \end{equation}
+\end{itemize}
+
+\begin{definition}[Scalar-upload compression map $\sigma \mapsto \hat{\sigma}$]
+\label{def:compress}
+Process a physical request sequence $\sigma$ step by step to form a virtual whole-machine request sequence $\hat{\sigma}$ on $(\mathcal{D}, \Gfam)$:
+\begin{itemize}
+  \item Every cross-module request $v_{\tilde{S}}$ emits the virtual cross-module request $v_S$.
+  \item Every internal request in module $D$ emits one virtual singleton request $v_{\{D\}}$ if it increases $K_D$ (necessarily by $+1$), and emits nothing (is absorbed locally) if $K_D$ does not change.
+\end{itemize}
+Notice that by~\eqref{eq:upload}, for every module $D$, the total number of virtual requests in $\hat{\sigma}$ touching $D$ equals $e_D(\sigma) + K_D(\sigma) = M_D(\sigma)$, and each physical request increases $M_D$ by at most $1$.
+\end{definition}
+
+\begin{theorem}[Module Replacement Theorem]
+\label{thm:replacement}
+Let $(\mathcal{D}, \Gfam)$ be any upper-level synchronous whole-machine problem (with arbitrary crossing hypergraph $\Gfam$), and let $(V, \{\Hfam_D\}_{D \in \mathcal{D}})$ be any modular expansion into laminar sub-modules under whole-module cross-module participation.
+For every width promise $N \ge 1$ and every uniform spare count $s \ge 0$ ($P = N + s$):
+\begin{enumerate}
+  \item \textbf{(Exact offline feasibility equivalence.)}
+  A finite physical request sequence $\sigma$ is offline feasible with $N$ labels per leaf cluster if and only if its scalar-compressed virtual sequence $\hat{\sigma}$ is offline feasible with $N$ labels per virtual node.
+  \item \textbf{(Exact online strategy equivalence.)}
+  The expanded physical system admits a lossless $(N+s)$-label online strategy if and only if the upper-level virtual problem $(\mathcal{D}, \Gfam)$ admits a lossless $(N+s)$-label online strategy.
+  \item \textbf{(Invariance of minimum uniform spare capacity.)}
+  Consequently,
+  \[
+    s_{\min}\big((V, \{\Hfam_D\}),\, N\big) = s_{\min}\big((\mathcal{D}, \Gfam),\, N\big).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish the theorem in four self-contained steps.
+
+\medskip
+\noindent\textbf{Step 1: Root-prefix invariant of the augmented internal Limitator.}
+For each module $D \in \mathcal{D}$, augment its internal laminar family to $\widetilde{\Hfam}_D = \Hfam_D \cup \{D\}$ (which remains laminar because $D$ contains every $A \in \Hfam_D$).
+Run the active prefix-alignment Limitator of Theorem~\ref{thm:dichotomy} locally inside $D$ on virtual local labels $\{1, \dots, P\}$, treating each cross-module request $v_{\tilde{S}}$ with $D \in S$ as an internal root request $v_D$.
+After any prefix $\sigma$ in which all requests so far were accepted, the remaining free slots at leaf $i \in D$ equal $S_i = 3P - 3 e_D(\sigma) - 3 \ell_i(\sigma) - r_i(\sigma)$.
+Because $\lfloor -r/3 \rfloor = -\lceil r/3 \rceil$ for every integer $r \ge 0$, we obtain the exact identity
+\begin{equation}
+  \min_{i \in D} |L_i|
+  = \min_{i \in D} \left\lfloor \frac{S_i}{3} \right\rfloor
+  = P - e_D(\sigma) - \max_{i \in D}\left(\ell_i(\sigma) + \left\lceil \frac{r_i(\sigma)}{3} \right\rceil\right)
+  = P - M_D(\sigma).
+  \label{eq:root-len}
+\end{equation}
+We claim by induction on steps that at every prefix $\sigma$ with $M_D(\sigma) = t \le P$:
+\begin{quote}
+\emph{(Root-Prefix Property)} The common free-label list $I_D = \bigcap_{i \in D} L_i$ equals the contiguous initial prefix $(1, 2, \dots, P - t)$, and every local label in $\{1, \dots, P - t\}$ has never been touched by any leaf in $D$.
+Moreover, on the next physical request $e$:
+\begin{itemize}
+  \item if $M_D$ increments from $t$ to $t+1$, then the local Limitator selects the fresh label $j = P - t$;
+  \item if $M_D$ stays equal to $t$, then the local Limitator selects a label $j \in \{P - t + 1, \dots, P\}$.
+\end{itemize}
+\end{quote}
+Indeed, at $t = 0$, $I_D = (1, \dots, P)$ holds trivially.
+Suppose the property holds at $M_D = t$, so by the Prefix Invariant of Theorem~\ref{thm:dichotomy} the shortest list in $D$ is $I_D = (1, \dots, P - t)$ and is a prefix of $L_i$ for every $i \in D$.
+Consider the next request $e$ touching module $D$ (with support $A \subseteq D$; $A = D$ if cross-module):
+\begin{itemize}
+  \item If $e$ increments $M_D$ from $t$ to $t+1$, then by~\eqref{eq:root-len} $\min_{i \in D} \lfloor S_i/3 \rfloor$ drops from $P - t$ to $P - t - 1$.
+  This is possible only if either $e = v_A$ with $\min_{i \in A} |L_i| = P - t$, or $e = u_i$ with $S_i = 3(P - t)$ (so $|L_i| = P - t$ and no partial machine).
+  In both cases, the minimizing leaf $i^* \in A$ satisfies $|L_{i^*}| = P - t$.
+  Since $I_D = (1, \dots, P - t)$ is a prefix of $L_{i^*}$ of the same length, we must have $L_{i^*} = (1, \dots, P - t)$, so the Limitator selects $j = \max(L_{i^*}) = P - t$, and after removing $P - t$, the new root shortest list becomes $(1, \dots, P - t - 1)$ (by Case~2 or Case~3b of Theorem~\ref{thm:dichotomy}).
+  \item If $e$ does not increment $M_D$, then either $e = u_i$ uses an existing partial machine (whose label was removed from $L_i$ earlier, hence lies outside $\{1, \dots, P - t\}$ and thus in $\{P - t + 1, \dots, P\}$), or $e$ opens/consumes a machine on $A \subseteq D$ with $\min_{i \in A} |L_i| > P - t$.
+  In the latter case, $I_D = (1, \dots, P - t)$ is a \emph{strict} prefix of the strictly ascending list $L_{i^*}$, so $j = \max(L_{i^*}) > P - t$, leaving $I_D = (1, \dots, P - t)$ untouched.
+\end{itemize}
+This completes the induction.
+In particular, after $t$ increments of $M_D$, the set of local labels ever selected inside module $D$ is contained in $\{P - t + 1, \dots, P\}$, and each label $P, P - 1, \dots, P - t + 1$ was first selected precisely at the $1$st, $2$nd, \dots, $t$-th increment of $M_D$.
+
+\medskip
+\noindent\textbf{Step 2: Physical offline feasibility $\implies$ virtual offline feasibility.}
+Suppose a finite physical sequence $\sigma$ admits a valid $N$-label offline placement $\alpha_{\mathrm{phys}}$.
+Construct an $N$-label offline placement $\alpha_{\mathrm{virt}}$ of $\hat{\sigma}$ as follows:
+\begin{enumerate}
+  \item For every cross-module request $v_{\tilde{S}}$ in $\sigma$, assign its exact physical label $\alpha_{\mathrm{phys}}(v_{\tilde{S}}) \in [N]$ to the corresponding virtual request $v_S$ in $\hat{\sigma}$.
+  Because each $v_{\tilde{S}}$ with $D \in S$ consumes a full empty machine in every leaf of $D$, the $e_D(\sigma)$ labels assigned to cross-module requests touching $D$ are pairwise distinct.
+  \item For each module $D \in \mathcal{D}$, choose a peak leaf $i_D \in \arg\max_{i \in D}(\ell_i(\sigma) + \lceil r_i(\sigma)/3 \rceil)$.
+  In $\alpha_{\mathrm{phys}}$, leaf $i_D$ uses $e_D(\sigma)$ full machines for cross-module requests touching $D$; the remaining $\ell_{i_D}(\sigma)$ internal whole-machine requests and $r_{i_D}(\sigma)$ internal single-slot requests touching $i_D$ cannot use any of those $e_D(\sigma)$ full machines, and therefore must occupy at least $\ell_{i_D}(\sigma) + \lceil r_{i_D}(\sigma)/3 \rceil = K_D(\sigma)$ distinct machine labels in $[N]$ disjoint from those $e_D(\sigma)$ labels.
+  Assign any $K_D(\sigma)$ of these disjoint labels to the $K_D(\sigma)$ virtual singleton requests $v_{\{D\}}$ in $\hat{\sigma}$.
+\end{enumerate}
+Because virtual singleton requests on different modules $D \neq D'$ do not conflict and offline requests commute, $\alpha_{\mathrm{virt}}$ is a valid $N$-label offline placement of $\hat{\sigma}$.
+
+\medskip
+\noindent\textbf{Step 3: Lifting virtual placements and online strategies via deferred injective binding.}
+Suppose we are given either (a) a valid $N$-label offline placement of $\hat{\sigma}$ (taking $s = 0$, $P = N$), or (b) a lossless $(N+s)$-label online strategy $\mathcal{A}_{\mathrm{virt}}$ for $(\mathcal{D}, \Gfam)$ (taking $P = N + s$).
+Maintain for each module $D \in \mathcal{D}$ an initially empty partial injection $\beta_D: \{P - M_D + 1, \dots, P\} \hookrightarrow [P]$ mapping used local labels to actual physical labels, together with the local prefix-alignment Limitator on $\{1, \dots, P\}$.
+Process each incoming physical request $e$ of $\sigma$ as follows:
+\begin{itemize}
+  \item Compute whether $e$ emits a virtual request $\hat{e}$ under Definition~\ref{def:compress} (either $\hat{e} = v_S$ for a cross-module $v_{\tilde{S}}$, or $\hat{e} = v_{\{D\}}$ when an internal request increments $K_D$, or no virtual request when $K_D$ is unchanged).
+  \item If a virtual request $\hat{e}$ is emitted, query the virtual placement/strategy $\mathcal{A}_{\mathrm{virt}}$ on $\hat{e}$ to obtain an actual physical label $k \in [P]$.
+  For every module $D$ participating in $\hat{e}$ (all $D \in S$, or the single module $D$), let $t = M_D^{\mathrm{old}}$; by Step~1 the local Limitator selects the fresh local label $j = P - t$.
+  Bind $\beta_D(P - t) := k$, update the local Limitator on $j$, and assign actual physical label $k$ to all participating leaves in $D$.
+  \item If no virtual request is emitted (an internal request in module $D$ leaving $M_D = t$ unchanged), query the local Limitator to obtain $j \in \{P - t + 1, \dots, P\}$ (guaranteed by Step~1).
+  Because $j$ is already in $\mathrm{dom}(\beta_D)$, update the local Limitator on $j$ and assign the already-bound actual physical label $k = \beta_D(j)$ to all participating leaves in $D$.
+\end{itemize}
+To see that this produces a valid physical placement at every step:
+\begin{itemize}
+  \item Whenever $\hat{e}$ is emitted on module $D$, the virtual placement/strategy assigns a label $k \in [P]$ that has not been assigned to any previous virtual request touching $D$.
+  Since $\mathrm{im}(\beta_D)$ is precisely the set of actual labels assigned to previous virtual requests touching $D$, we have $k \notin \mathrm{im}(\beta_D)$, so extending $\beta_D(P - t) := k$ preserves injectivity of $\beta_D$.
+  \item Because $\beta_D$ is injective, the slot occupancy of actual label $\beta_D(j)$ in each leaf $i \in D$ is identical to the slot occupancy of local label $j$ in leaf $i$, while every actual label $k \notin \mathrm{im}(\beta_D)$ is completely empty in every leaf $i \in D$.
+  \item Every valid prefix has $M_D \le P$ (since the virtual strategy accepts $\hat{\sigma}$ with $P$ labels), so the local Limitator never runs out of capacity, and on cross-module requests $v_{\tilde{S}}$ every module $D \in S$ binds its fresh local label to the \emph{exact same} actual label $k$.
+\end{itemize}
+Applying Step~3 with $s = 0$ to an offline virtual placement proves the converse of~(1), completing~(1).
+Applying Step~3 with $P = N + s$ to any lossless online virtual strategy $\mathcal{A}_{\mathrm{virt}}$ (valid on every $\sigma \in \Rlang_{\mathrm{phys}}(x^{\mathrm{empty}}_N)$ because by~(1) $\hat{\sigma} \in \Rlang_{\mathrm{virt}}(x^{\mathrm{empty}}_N)$) yields a lossless $(N+s)$-label online physical strategy, proving the ``if'' direction of~(2).
+
+\medskip
+\noindent\textbf{Step 4: Lower-bound transfer (physical online strategy $\implies$ virtual online strategy).}
+Conversely, suppose $\mathcal{A}_{\mathrm{phys}}$ is a lossless $(N+s)$-label online strategy for the expanded physical system.
+Fix one designated leaf $i_D^* \in D$ in each module $D \in \mathcal{D}$.
+Given any online virtual sequence $\hat{\sigma}$ offline feasible with $N$ labels on $(\mathcal{D}, \Gfam)$, translate each virtual cross-module request $v_S$ into the physical cross-module request $v_{\tilde{S}}$, and each virtual singleton request $v_{\{D\}}$ into the physical singleton request $v_{\{i_D^*\}}$, forming a physical sequence $\sigma$.
+Any $N$-label offline placement of $\hat{\sigma}$ directly gives an $N$-label offline placement of $\sigma$ (every non-designated leaf $i \in D \setminus \{i_D^*\}$ receives only cross-module requests, whose labels are already pairwise distinct at $D$).
+Feed $\sigma$ online into $\mathcal{A}_{\mathrm{phys}}$ and output the exact physical label $\mathcal{A}_{\mathrm{phys}}$ assigns to each request.
+Because every translated request touching module $D$ consumes a full empty machine at leaf $i_D^*$, all labels assigned to requests touching $D$ are pairwise distinct elements of $[N+s]$, and cross-module requests use a single shared label across all $D \in S$.
+Hence this defines a lossless $(N+s)$-label online strategy for $(\mathcal{D}, \Gfam)$, proving the ``only if'' direction of~(2) and hence~(3).
+\end{proof}
+
+\begin{corollary}[Hierarchical tree aggregation and complexity separation]
+\label{cor:recursive}
+Inside any laminar module $D$, assign each leaf $\{i\}$ the base load $K_{\{i\}} = \ell_{\{i\}}^{\mathrm{node}} + \lceil r_i / 3 \rceil$, and each internal tree node $C \in \widetilde{\Hfam}_D$ the load $K_C = \ell_C^{\mathrm{node}} + \max_{C' \prec C} K_{C'}$ (where $\ell_C^{\mathrm{node}}$ counts internal whole-machine requests supported on $C$ itself and $C' \prec C$ ranges over direct children of $C$ in the laminar tree).
+Then $K_D$ agrees identically with~\eqref{eq:upload}, so scalar load tracking aggregates bottom-up across arbitrary laminar nesting depths without flattening the module hierarchy, and a local increment propagates upward only along ancestors whose maximum strictly increases.
+We note two strict scope distinctions: (i) Theorem~\ref{thm:replacement} and this aggregation assume empty initial states (arbitrarily fragmented initial states require the $h_C$ counters of Theorem~\ref{thm:laminar-quotient}); and (ii) while upper-level decision state is independent of leaf count $|D|$, leaf-level free-label storage, local binding maps $\beta_D$, and cross-module label broadcast still incur work scaling with $|D|$ and $O(\log(N+s))$-bit label width.
+\end{corollary}
+
+\begin{corollary}[Exact spare capacity for arbitrary-size three-module crossing systems]
+\label{cor:bull}
+Let $(\mathcal{D}, \Gfam)$ be the three-module crossing hypergraph with $\mathcal{D} = \{L, C, R\}$ and $\Gfam = \{\{L\}, \{C\}, \{R\}, \{L,C\}, \{C,R\}\}$, and replace $L, C, R$ by arbitrary-size laminar sub-modules $\Hfam_L, \Hfam_C, \Hfam_R$ under whole-module cross-module participation.
+Then for every positive integer width $N \ge 1$, the exact minimum uniform spare capacity is
+\begin{equation}
+  s_{\min}(N)
+  = \left\lceil \frac{\lfloor N/2 \rfloor}{3} \right\rceil
+  = \left\lfloor \frac{N + 4}{6} \right\rfloor,
+  \label{eq:bull-bound}
+\end{equation}
+achieved online by combining the $6$-counter upper-level bull-graph controller of~\cite{Che26Bull} with the per-module scalar upload and deferred binding of Theorem~\ref{thm:replacement}.
+\end{corollary}
+
+\begin{proof}
+In the upper-level virtual problem $(\mathcal{D}, \Gfam)$, the conflict graph on the five whole-machine request types $\{L\}, \{L,C\}, \{C\}, \{C,R\}, \{R\}$ is the bull graph $B$, and offline $N$-label feasibility is equivalent to each of the three module loads being at most $N$ (color all $\{L,C\}$ and $\{C,R\}$ requests with pairwise distinct labels first, then color singletons independently).
+By the companion theorem of~\cite{Che26Bull}, the exact minimum palette size for online token coloring on the bull graph of width $N$ is $f(N, B) = N + \lfloor (N+4)/6 \rfloor$, so $s_{\min}((\mathcal{D}, \Gfam), N) = \lfloor (N+4)/6 \rfloor$.
+Theorem~\ref{thm:replacement} immediately transfers this exact bound to every modular expansion $(V, \{\Hfam_L, \Hfam_C, \Hfam_R\})$.
+\end{proof}
+
+\begin{example}[$64$-cluster three-module system at $N = 64$]
+At width $N = 64$, Corollary~\ref{cor:bull} and~\eqref{eq:bull-bound} give $s_{\min}(64) = \lfloor 68/6 \rfloor = 11$ uniform spare labels per cluster (palette $P = 75$), independent of the number of clusters inside $L, C, R$.
+With $10$ spare labels, the adversary can drive both outer modules to $32$ local requests and force incompatible triple-intersection requirements $t \le 20$ versus $t \ge 22$.
+Note carefully that $s_{\min}$ optimizes \emph{uniform} spare labels per cluster: across $64$ physical clusters this allocates $64 \times 11 = 704$ total spare machines, and optimizing non-uniform per-cluster spare totals remains open.
+\end{example}
+
+\subsection{Sharp boundaries of the scalar module interface}
+
+Theorem~\ref{thm:replacement} relies on two essential structural boundaries that cannot be weakened without changing the interface.
+
+\begin{proposition}[Sharpness of the scalar upload and whole-module participation]
+\label{prop:boundary}
+Consider a module $D = \{1, 2\}$ of two leaf clusters with $\Hfam_D = \{\{1\}, \{2\}, \{1,2\}\}$:
+\begin{enumerate}
+  \item \textbf{(Internal escalation is not a function of $M_D$ alone.)}
+  The two internal load states $(\ell_1, \ell_2) = (1, 0)$ and $(0, 1)$ (with $e_D = r_1 = r_2 = 0$) share the identical upper-level scalar $M_D = 1$, yet a subsequent internal request $v_{\{1\}}$ increments $M_D$ (escalates) from $(1, 0)$ and is absorbed locally from $(0, 1)$.
+  Thus $M_D$ compresses what the \emph{upper layer} needs to know, without eliminating local state inside module $D$.
+  \item \textbf{(Single-leaf cross-module targeting breaks the interface.)}
+  At width $N = 1$, if an external cross-module request is permitted to target leaf $1$ alone (together with an external module $D'$), then from the same two states $(1, 0)$ and $(0, 1)$ (both having $M_D = 1$), the leaf-targeted cross-module request is offline infeasible from $(1, 0)$ yet offline feasible from $(0, 1)$.
+  Hence single-leaf targeting destroys the scalar interface $M_D$ and requires repartitioning modules so every cross-module support is a union of modules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Direct inspection of the two states $(\ell_1, \ell_2) = (1, 0)$ and $(0, 1)$ proves both claims immediately.
+\end{proof}
+
+% =============================================================================
+\section{Computational Verification and Scalability}
+\label{sec:verify}
+% =============================================================================
+
+The proofs above cover arbitrary widths and module sizes under their stated hypotheses.
+For the finite tests, separate offline oracles checked the online implementations without participating in their decisions.
+The companion verification materials include scripts and archived CSV tables.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Independent finite-state and modular verification audits.}
+\label{tab:audit}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Audit & Scope & Checked volume & Outcome \\
+\midrule
+Laminar quotient & All $8$ laminar families &
+  $36{,}864$ states, &
+  $100\%$ $\pi \leftrightarrow \Rlang$ match, \\
+(Thm.~\ref{thm:laminar-quotient}) &
+  ($m{=}3$, $N{=}2$) plus &
+  $225{,}536$ edges, &
+  least-sharing \\
+  & $m{=}2$, $N{=}3$, arbitrary &
+  $51{,}932$ cut checks &
+  dominates \\
+  & fragmentation & & \\
+\addlinespace
+Crossing obstruction & All crossing pairs on &
+  $228$ crossing pairs & $228/228$ hit \\
+(Thm.~\ref{thm:dichotomy}) & $m\in\{3,4,5\}$, $N{=}2$ & & the $2/3$ bound \\
+\addlinespace
+Modular oracle & $N{=}2$, $P{=}3$, sizes $2{+}1{+}1$ &
+  $93{,}829$ joint states, & $486{,}776$ accepted, \\
+(Thm.~\ref{thm:replacement}) & All reachable states vs. &
+  $1{,}032{,}119$ request & $0$ discrepancies \\
+  & offline label sets & attempts & \\
+\addlinespace
+Saturated scaling & $N{=}64$, $P{=}75$, $6$ runs &
+  $2{,}886$ attempts, & $1{,}009$ escalated \\
+($9$ clusters) & Sizes $2{+}3{+}4$ &
+  $2{,}730$ accepted & ($36.96\%$) \\
+\addlinespace
+Saturated scaling & $N{=}64$, $P{=}75$, $6$ runs &
+  $14{,}479$ attempts, & $1{,}072$ escalated \\
+($64$ clusters) & Sizes $16{+}16{+}32$ &
+  $13{,}333$ accepted & ($8.04\%$) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:audit} summarizes the exhaustive and saturated verification runs:
+\begin{itemize}
+  \item \textbf{Exhaustive modular verification.}
+  For $N = 2$ (online palette $P = 3$) and three modules of sizes $2+1+1$ under the crossing bull upper graph, a breadth-first verifier simultaneously tracked the exact set of all $N$-label offline feasible physical labelings (canonicalized up to label permutation) and the online modular Limitator (\texttt{blocks.py}).
+  Across all \textbf{$93{,}829$} reachable joint states and \textbf{$1{,}032{,}119$} request checks (spanning single-slot, local whole-machine, intra-module synchronous, and cross-module synchronous requests), the online Limitator accepted exactly the \textbf{$486{,}776$} offline-feasible requests with zero violations.
+  \item \textbf{Local absorption at $64$ clusters.}
+  At $N = 64$ ($P = 75$), running six random mixed-request streams to full saturation (seed $1101$) on $64$ physical clusters organized as three binary laminar modules of sizes $16 + 16 + 32$ yielded $13{,}333$ accepted physical requests, of which only \textbf{$1{,}072$ ($8.04\%$)} escalated to the upper-level crossing controller; \textbf{$91.96\%$} were absorbed locally inside the laminar Limitator modules.
+  (Rejected requests are excluded from the denominator; in the worst case, a pure cross-module stream escalates $100\%$ of requests.)
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Implicit-interval direct execution timings ($\mu\mathrm{s}$, Python~3.12, $20{,}000$ steps per row, $0$ fallbacks).}
+\label{tab:scale}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Controller & Width $N$ & Spare $s$ & Construct & Decide & Execute & Certify & Mean & p99 \\
+\midrule
+Laminar ($4$ clusters)  & $10^5$    & $0$             & $25.79$ & $0.32$ & $0.62$ & $4.99$ & $5.93$ & $9.92$ \\
+Laminar ($4$ clusters)  & $10^9$    & $0$             & $15.54$ & $0.32$ & $0.74$ & $5.90$ & $6.95$ & $12.75$ \\
+Laminar ($4$ clusters)  & $10^{12}$ & $0$             & $15.88$ & $0.32$ & $0.60$ & $5.08$ & $5.99$ & $9.67$ \\
+\addlinespace
+Crossing ($3$ modules)  & $10^5$    & $16{,}667$      & $3.33$  & $1.38$ & $0.42$ & $2.97$ & $4.76$ & $7.08$ \\
+Crossing ($3$ modules)  & $10^9$    & $166{,}666{,}667$ & $4.13$ & $1.44$ & $0.42$ & $3.04$ & $4.90$ & $7.46$ \\
+Crossing ($3$ modules)  & $10^{12}$ & $166{,}666{,}666{,}667$ & $2.50$ & $1.52$ & $0.42$ & $3.05$ & $4.99$ & $7.88$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:scale} reports direct-execution timings up to $N = 10^{12}$ using an implicit free-interval list for the laminar Limitator and the $8$-bucket stack realization for the upper-level crossing controller (total $120{,}000$ steps independently checked by an external per-label ledger, plus $48$ adversarial split/unsplit sequences across widths $2$ to $128$).
+We state two honest complexity caveats:
+(i) Table~\ref{tab:scale} holds request count fixed at $20{,}000$ as $N$ grows, so occupancy is sparse and interval fragmentation stays small; full-load execution still requires $O(N)$ worst-case label storage and $O(\log(N+s))$-bit label representation;
+(ii) in a multi-level modular deployment, broadcasting a cross-module label still incurs work proportional to the number of participating leaf clusters, even though the upper-level decision dimension remains constant.
+
+% =============================================================================
+\section{Scope, Limitations, and Open Problems}
+% =============================================================================
+
+This paper establishes the exact discrete compositional core of the Limitator paradigm under four explicit modeling assumptions: (a) monotone irrevocable allocation without task release or migration; (b) deterministic resources without machine failures; (c) fixed, known synchronous support families $\Hfam, \Gfam$; and (d) whole-module participation for cross-module requests.
+Within this setting, Theorems~\ref{thm:laminar-quotient}--\ref{thm:replacement} completely resolve laminar exact quotients, zero-spare composition, initialization communication, and arbitrary-graph laminar module replacement.
+
+Four open problems naturally extend this foundation:
+\begin{enumerate}
+  \item \textbf{Non-monotone scheduling with task release.}
+  When tasks depart and slots are reclaimed, offline feasibility no longer commutes and prefix alignment can fragment; characterizing the minimum spare capacity or bounded migration needed to maintain a low-dimensional Limitator quotient under departures remains open.
+  \item \textbf{Multiple crossing sets sharing a center.}
+  Corollary~\ref{cor:bull} gives exact $s_{\min}$ for two crossing sets (the bull graph).
+  Determining exact $s_{\min}$ and constant-size counter characterizations for $d \ge 3$ crossing sets sharing a central module (or general crossing hypergraphs $\Gfam$) is open; by Theorem~\ref{thm:replacement}, any upper-level breakthrough will immediately lift to arbitrary laminar module expansions.
+  \item \textbf{Non-uniform spare optimization.}
+  Theorem~\ref{thm:replacement} preserves the minimum \emph{uniform} spare count $s_{\min}$ per cluster; minimizing total spare machines $\sum_{i \in V} s_i$ when module sizes differ sharply is an intriguing combinatorial optimization problem.
+  \item \textbf{Continuous compositional Limitators.}
+  Extending exact discrete module replacement to continuous nonlinear dynamical systems---where local approximation errors propagate across coupled subsystems via Lipschitz or contraction gains rather than exact discrete invariants---remains a central direction for future work.
+\end{enumerate}
+
+\section*{Research contributions and use of AI}
+
+Yingtao Chen originated Limitator and asked when local summaries suffice for composition and when they fail.
+He insisted on keeping the upper task description fixed as the physical implementation changes, even when loads are aggregated recursively within a module.
+He is the sole author and takes responsibility for this paper.
+
+The project used two AI assistants, Astra (OpenAI Codex) and Neon (Google Gemini), for mathematical development, counterexamples, verification code, diagrams and English drafting.
+In the recorded work with Astra, the same-index scheduling model led to the laminarity criterion and the module replacement argument.
+Astra helped derive the peak-load rule and deferred binding, constructed a counterexample with requests targeting individual leaves, and implemented finite-state and scaling tests.
+The computational checks compare the construction with explicit placements on selected instances. The proofs establish the general claims.
+
+\begin{thebibliography}{10}
+
+\bibitem{Ben18}
+A.~Benveniste, B.~Caillaud, D.~Nickovic, R.~Passerone, J.-B.~Raclet,
+P.~Reinkemeier, A.~L.~Sangiovanni-Vincentelli, W.~Damm, T.~A.~Henzinger,
+and K.~G.~Larsen,
+\emph{Contracts for system design},
+Foundations and Trends in Electronic Design Automation \textbf{12} (2018),
+no.~2--3, 124--400.
+
+\bibitem{Che26Bull}
+Y.~Chen,
+\emph{Exact online token coloring of the bull graph},
+companion preprint, December 2026.
+
+\bibitem{CFL15}
+M.~G.~Christ, L.~M.~Favrholdt, and K.~S.~Larsen,
+\emph{Online multi-coloring with advice},
+Theor. Comput. Sci. \textbf{596} (2015), 79--91.
+
+\bibitem{CJS13}
+M.~Chrobak, {\L}.~Je{\.z}, and J.~Sgall,
+\emph{Better bounds for incremental frequency allocation in bipartite graphs},
+Theor. Comput. Sci. \textbf{514} (2013), 75--83.
+
+\bibitem{GP09}
+A.~Girard and G.~J.~Pappas,
+\emph{Hierarchical control system design using approximate simulation},
+Automatica \textbf{45} (2009), 566--571.
+
+\bibitem{MW20}
+K.~G.~Milans and M.~C.~Wigal,
+\emph{Online coloring a token graph},
+Graphs and Combinatorics \textbf{36} (2020), no.~1, 153--165.
+
+\bibitem{MMF14}
+S.~Mohajerani, R.~Malik, and M.~Fabian,
+\emph{A framework for compositional synthesis of modular nonblocking supervisors},
+IEEE Trans. Autom. Control \textbf{59} (2014), no.~1, 150--162.
+
+\bibitem{RW87}
+P.~J.~Ramadge and W.~M.~Wonham,
+\emph{Supervisory control of a class of discrete event processes},
+SIAM J. Control Optim. \textbf{25} (1987), no.~1, 206--230.
+
+\bibitem{Tab09}
+P.~Tabuada,
+\emph{Verification and Control of Hybrid Systems: A Symbolic Approach},
+Springer, New York, 2009.
+
+\end{thebibliography}
+
+\end{document}

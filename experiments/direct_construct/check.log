@@ -1,0 +1,10 @@
+[PASS] 1. Files & row counts verified (6 CSVs, 210 rows + direct_overview.png 616278 B)
+[PASS] 2. Exp 1 verified: 84/84 C&D rows have 0 full solves; D_dual_unroll 21/21 configs 11/11 cert<=1% (n=1024 expander max_extra=0.001195 vs B=0.004582)
+[PASS] 3. Exp 2A verified: D_l3_online 0/3600 full solves across all 9 configs; n=1024 expander p99 speedup 18.7x vs B_L2, 131.3x vs SPLU
+[PASS] 4. Exp 2B verified: 98% switching D_L3 100% cert, 0 full solves; n=1024 expander 99.8x vs SPLU, 8.8x vs B_cap8
+[PASS] 5. Exp 2C verified: dual failure boundary (ring primal blowup 3.337296 vs C=0.038991; expander primal 0.004066 but 1/d0 gap=2.043582)
+[PASS] 6. Exp 3A verified: Vandermonde L4 1D-Cardano KKT < 1.5e-12 across n=16..1024 vs growing linear rank -> n at eps=0
+[PASS] 7. Exp 3B verified: D_rec holds 9/9; P1 strictly contractive; P2 amp=0.72 adaptive hits max_rho=1.26161 (mean=1.00077)
+[PASS] 8. Live spot checks verified (D_dual gap=0.00424 >= extra=0.00042; Grounded 2*d0*I bound valid; Vandermonde n=256 KKT=1.28e-13)
+
+ALL STAGE 10 INVARIANTS PASSED.

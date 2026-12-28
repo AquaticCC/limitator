@@ -1,0 +1,4 @@
+Stage 3 three-branch 1-bit cover verified: 3 branches -> m=2 policies (1 bit < log2(3))
+Stage 3 dynamic deadline verified: exact closed-form t_dead = a/v_obs - R*sqrt(1/v_obs^2 + 1/v_e^2) - tau
+Stage 3 full-link audit: [(0.55, 'P1_elbow=1.0922', 'P1_link=0.9428', 'collided=66/94'), (0.65, 'P1_elbow=0.9132', 'P1_link=0.7907', 'collided=66/94'), (0.75, 'P1_elbow=0.7433', 'P1_link=0.6323', 'collided=62/94'), (0.85, 'P1_elbow=0.5743', 'P1_link=0.4662', 'collided=59/94'), (0.95, 'P1_elbow=0.4018', 'P1_link=0.2870', 'collided=56/94')]
+Stage 4 verified: schedule -1 bug (1 unresolved, buggy=7.314 vs fixed=7.343); weak dominance extra sites for 1e-4: [(1.0, 4), (0.5, 6), (0.2, 10), (0.1, 14), (0.05, 20), (0.01, 43)]; unsound tail excess=0.001141

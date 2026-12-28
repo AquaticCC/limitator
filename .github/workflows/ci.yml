@@ -1,0 +1,78 @@
+name: Verify Audits & Build Paper PDFs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Run 11 Read-Only Audit Suites
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run one-command read-only verification suite
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          VECLIB_MAXIMUM_THREADS: '1'
+        run: python3 -B run_all_checks.py
+
+  build-papers:
+    name: Compile Standalone LaTeX Papers to PDF
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile bull_token_coloring.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: bull_token_coloring.tex
+          working_directory: papers/bull_token_coloring
+          latexmk_use_lualatex: false
+
+      - name: Compile limitator_module_replacement.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: limitator_module_replacement.tex
+          working_directory: papers/module_replacement
+          latexmk_use_lualatex: false
+
+      - name: Stage compiled PDFs
+        run: |
+          mkdir -p dist_pdfs
+          cp papers/bull_token_coloring/bull_token_coloring.pdf dist_pdfs/
+          cp papers/module_replacement/limitator_module_replacement.pdf dist_pdfs/
+          ls -lh dist_pdfs/
+
+      - name: Upload compiled PDFs as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: limitator-papers-pdf
+          path: dist_pdfs/*.pdf
+
+      - name: Attach compiled PDFs to GitHub Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist_pdfs/bull_token_coloring.pdf
+            dist_pdfs/limitator_module_replacement.pdf

@@ -1,0 +1,4 @@
+width,sizes,states,attempts,accepted,reported,test
+2,2+1+1,93829,1032119,486776,-,all reachable with offline oracle
+64,2+3+4,-,2886,2730,1009,"seed 1101, six runs to saturation"
+64,16+16+32,-,14479,13333,1072,"seed 1101, six runs to saturation"

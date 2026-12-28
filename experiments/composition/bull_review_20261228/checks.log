@@ -1,0 +1,6 @@
+all pairs 47 states=136366307 won=59609116 legal_requests=624687603 reply_classes=1450102116 false_positive=625465 false_negative=0
+inside pairs 22 states=58977232 won=37001769 legal_requests=261013866 reply_classes=639195391 false_positive=0 false_negative=0
+outside pairs 25 states=77389075 won=22607347 legal_requests=363673737 reply_classes=810906725 false_positive=625465 false_negative=0
+All 47 histogram counts match the independent generating function.
+39 symbolic checks match in both logs. This check does not invoke a solver.
+Archived metadata agrees on identifiers and recorded forward counts.

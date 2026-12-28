@@ -1,0 +1,5 @@
+[PASS] expA1_minijepa_worldmodel.csv (9 rows, 3 seeds each)
+[PASS] expA2_tiny_policy.csv & seeds (18 seed rows, 6 aggregated methods)
+[PASS] expB1 & expB2 CSVs (certified dynamic-rank training + noisy SGD boundary)
+[PASS] Figure present: small_model_paper_fig.png (264,700 bytes)
+All small_model_pilot invariants and 5 CSV tables verified.

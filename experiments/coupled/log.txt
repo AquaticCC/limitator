@@ -1,0 +1,30 @@
+{'n': 32, 'graph': 'chain', 'bridges': 0, 'queries': 4000, 'max_error': np.float64(1.071365218763276e-14), 'probe_error': 2.6645352591003757e-13, 'allowed': 2597, 'missed_edges_false_accept': 0, 'drop_cross_term_false_accept': 1388}
+broad 4 12 20 24 28 32 12.39 1.95
+boundary 4 12 20 24 28 32 27.57 43.12
+boundary_refit 28 32 29.72 43.12
+motion max ratio 0.2164461804384252 min gap 0.0001274515407361232
+{'n': 32, 'graph': 'sparse', 'bridges': 4, 'queries': 4000, 'max_error': np.float64(1.1213252548714081e-14), 'probe_error': 1.4033219031261979e-13, 'allowed': 2365, 'missed_edges_false_accept': 232, 'drop_cross_term_false_accept': 1611}
+broad 4 12 20 24 28 32 12.67 2.43
+boundary 4 12 20 24 28 32 30.3 58.1
+boundary_refit 32 32.0 100.0
+motion max ratio 0.2232550508351829 min gap 0.00012693687038745072
+{'n': 32, 'graph': 'paired', 'bridges': 16, 'queries': 4000, 'max_error': np.float64(1.0935696792557792e-14), 'probe_error': 1.4210854715202004e-13, 'allowed': 1426, 'missed_edges_false_accept': 1171, 'drop_cross_term_false_accept': 2482}
+broad 8 16 24 32 15.24 8.38
+boundary 8 16 24 32 31.97 99.6
+boundary_refit 32 32.0 100.0
+motion max ratio 0.2657032897678919 min gap 0.00012568098546195117
+{'n': 64, 'graph': 'chain', 'bridges': 0, 'queries': 4000, 'max_error': np.float64(1.1657341758564144e-14), 'probe_error': 5.115907697472721e-13, 'allowed': 2617, 'missed_edges_false_accept': 0, 'drop_cross_term_false_accept': 1368}
+broad 4 20 32 40 48 52 60 64 19.35 0.85
+boundary 4 20 32 40 48 52 60 64 32.87 22.02
+boundary_refit 4 56 64 33.08 34.8
+motion max ratio 0.21587706356359268 min gap 0.0001275059273020407
+{'n': 64, 'graph': 'sparse', 'bridges': 8, 'queries': 4000, 'max_error': np.float64(1.5987211554602254e-14), 'probe_error': 5.577760475716786e-13, 'allowed': 2352, 'missed_edges_false_accept': 265, 'drop_cross_term_false_accept': 1624}
+broad 4 20 32 44 56 64 21.17 2.6
+boundary 4 20 32 44 56 64 60.7 58.8
+boundary_refit 60 64 61.46 36.52
+motion max ratio 0.2248323483294116 min gap 0.00012708753401935446
+{'n': 64, 'graph': 'paired', 'bridges': 32, 'queries': 4000, 'max_error': np.float64(1.2378986724570495e-14), 'probe_error': 3.836930773104541e-13, 'allowed': 1457, 'missed_edges_false_accept': 1160, 'drop_cross_term_false_accept': 2451}
+broad 4 24 40 48 56 64 25.42 3.48
+boundary 4 24 40 48 56 64 61.02 63.52
+boundary_refit 56 64 61.08 63.52
+motion max ratio 0.2648564387138324 min gap 0.00012574661893527406

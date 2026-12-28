@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this framework, code, datasets, or the bull graph online coloring theorem, please cite this repository."
+type: software
+title: "Limitator: Constraint-Based Direct Design of Task-Equivalent Low-Dimensional Projections"
+version: 1.0.0
+authors:
+  - family-names: Chen
+    given-names: Yingtao
+    email: "aqu.chen@gmail.com"
+keywords:
+  - limitator
+  - task-equivalent projection
+  - direct low-dimensional design
+  - constraint-based control
+  - online graph coloring
+  - bull graph
+  - compositional systems
+  - non-banded coupling graphs
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  Don't reduce the dimensions. Design the equivalent. Limitator is a
+  constraint-based framework for directly designing low-dimensional
+  task-equivalent projections and establishing their closed validity through
+  behavioral constraints, without requiring explicit construction or
+  optimization over full high-dimensional state spaces. Includes reproducible
+  code, datasets, and read-only invariant auditors across discrete
+  compositional scheduling (with an exact solution to online token coloring of
+  the bull graph and a module replacement theorem), 1,024-DOF non-banded
+  nonlinear control (strict L3b dual unrolling and Vandermonde L4), multi-step
+  topological bifurcation, and lightweight neural prototypes.

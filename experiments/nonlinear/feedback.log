@@ -1,0 +1,3 @@
+1 min/median/max rounds [ 7. 14. 19.] max errors 2.131961862605891e-08 1.7798958695802725e-08 2.1319353368886657e-08 successful optimizer exits 24
+4 min/median/max rounds [16. 27. 50.] max errors 1.6020616833145596e-08 4.400736774989866e-09 1.6022758788799597e-08 successful optimizer exits 24
+8 min/median/max rounds [ 50.   90.5 235. ] max errors 1.784266510096444e-07 4.864889231390168e-08 1.784248519731427e-07 successful optimizer exits 24
