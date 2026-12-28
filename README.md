@@ -8,6 +8,7 @@
 
 [English](README.md) · [中文说明](README_zh.md) · [Research contributions](RESEARCH_CONTRIBUTIONS.md) · [Full Monograph v1.0.0 (English)](papers/Limitator_v1.0.0_en.md) · [Full Monograph v1.0.0 (Chinese)](papers/Limitator_v1.0.0_zh.md) · [Concise Overview (EN)](papers/Limitator_Overview_EN.md) · [Module Replacement Paper (LaTeX)](papers/module_replacement/limitator_module_replacement.tex) · [Bull Graph Note (LaTeX)](papers/bull_token_coloring/bull_token_coloring.tex)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25733642.svg)](https://doi.org/10.5281/zenodo.25733642)
 ![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20(Code)%20%7C%20CC--BY--4.0%20(Docs)-blue)
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB)
 ![Reproducible Audits](https://img.shields.io/badge/Read--Only%20Audits-11%20Suites%20Verified-brightgreen)
@@ -158,7 +159,7 @@ Chen takes responsibility for the claims. The [verification suite](run_all_check
 
 ## Citation
 
-Please use [CITATION.cff](CITATION.cff) to cite Limitator and include the version you used.
+Please use [CITATION.cff](CITATION.cff) to cite Limitator (`v1.0.0`, DOI: [10.5281/zenodo.25733642](https://doi.org/10.5281/zenodo.25733642)) and include the version you used.
 
 ## License
 

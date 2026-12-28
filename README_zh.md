@@ -8,6 +8,7 @@
 
 [English](README.md) · [中文说明](README_zh.md) · [研究贡献记录](RESEARCH_CONTRIBUTIONS_zh.md) · [完整英文总纲 v1.0.0](papers/Limitator_v1.0.0_en.md) · [完整中文总纲 v1.0.0](papers/Limitator_v1.0.0_zh.md) · [英文精简总览](papers/Limitator_Overview_EN.md) · [Limitator 独立理论论文（模块替换定理，LaTeX）](papers/module_replacement/limitator_module_replacement.tex) · [牛图在线着色精确界（LaTeX）](papers/bull_token_coloring/bull_token_coloring.tex)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25733642.svg)](https://doi.org/10.5281/zenodo.25733642)
 ![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20(Code)%20%7C%20CC--BY--4.0%20(Docs)-blue)
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB)
 ![Reproducible Audits](https://img.shields.io/badge/只读不变量复核-11%20套全通过-brightgreen)
@@ -86,7 +87,8 @@ Chen 对研究结论承担科学责任。[核验程序](run_all_checks.py)检查
 
 引用 Limitator 时，请使用 [CITATION.cff](CITATION.cff) 中的信息并注明所用版本。
 
-## 许可协议
+## 引用与许可协议
 
+* **引用（Zenodo DOI）**：`v1.0.0` 归档 DOI 为 [10.5281/zenodo.25733642](https://doi.org/10.5281/zenodo.25733642)，完整引用元数据见 [CITATION.cff](CITATION.cff)。
 * **源代码**（`*.py`, `*.cpp`）：**MIT License**
 * **论文、报告、图表与数据表**（`*.md`, `*.tex`, `*.pdf`, `*.png`, `*.csv`）：**CC BY 4.0**（详见 [LICENSE](LICENSE)）

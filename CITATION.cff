@@ -3,6 +3,7 @@ message: "If you use this framework, code, datasets, or the bull graph online co
 type: software
 title: "Limitator: Constraint-Based Direct Design of Task-Equivalent Low-Dimensional Projections"
 version: "1.0.0"
+doi: "10.5281/zenodo.25733642"
 repository-code: "https://github.com/AquaticCC/limitator"
 authors:
   - family-names: Chen
