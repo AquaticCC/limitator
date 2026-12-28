@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "If you use this framework, code, datasets, or the bull graph online coloring theorem, please cite this repository."
 type: software
 title: "Limitator: Constraint-Based Direct Design of Task-Equivalent Low-Dimensional Projections"
-version: 1.0.0
+version: "1.0.0"
+repository-code: "https://github.com/AquaticCC/limitator"
 authors:
   - family-names: Chen
     given-names: Yingtao
@@ -16,9 +17,7 @@ keywords:
   - bull graph
   - compositional systems
   - non-banded coupling graphs
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT
 abstract: >-
   Don't reduce the dimensions. Design the equivalent. Limitator is a
   constraint-based framework for directly designing low-dimensional
