@@ -35,6 +35,16 @@ Traditional methods treat the full physical state and action spaces as an unavoi
 
 ---
 
+## From Measurement to Construction
+
+What stays the same when the underlying structure changes? This research note compares module replacement in Limitator with a change of tensor price on the arithmetic tensor curve (ATC).
+
+[Eight points of comparison](docs/limitator-and-atc/README.md#eight-points-of-comparison) · [Sources and scope](docs/limitator-and-atc/README.md#sources-and-scope) · [Full-size PNG](docs/limitator-and-atc/en/from-measurement-to-construction.png) · [PDF](docs/limitator-and-atc/en/from-measurement-to-construction.pdf)
+
+![From Measurement to Construction. A laminar module preserves minimum uniform spare capacity. For selected systems in ATC XXIX, changing the tensor price preserves the full period matrix.](docs/limitator-and-atc/en/from-measurement-to-construction.png)
+
+---
+
 ## Three Paradigms & The L1–L4 Hierarchy
 
 | Dimension | Passive Reduction | Active Compressibility (L2) | **Limitator: Direct Projection Design (L3/L4)** |

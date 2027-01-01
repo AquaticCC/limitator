@@ -35,6 +35,16 @@
 
 ---
 
+## 从测量到构造
+
+换掉底层结构，哪些结果仍然不变？这份研究札记把 Limitator 的模块替换与算术张量曲线（ATC）中更换张量价的例子放在一起比较。
+
+[八项对照](docs/limitator-and-atc/README_zh.md#八项对照) · [出处与适用条件](docs/limitator-and-atc/README_zh.md#出处与适用条件) · [高清 PNG](docs/limitator-and-atc/zh/from-measurement-to-construction.png) · [单页 PDF](docs/limitator-and-atc/zh/from-measurement-to-construction.pdf)
+
+![从测量到构造。在各自的适用条件下，层状模块替换保留最少统一备用编号数，更换张量价保留 ATC 第 XXIX 篇选定系统的完整周期矩阵。](docs/limitator-and-atc/zh/from-measurement-to-construction.png)
+
+---
+
 ## 三范式对照与 L1–L4 严格层级
 
 本文所称**低维等效投影**并非无约束全空间上的线性正交投影（$P^2=P$），而是由 Limitator 约束诱导的**受约束商/纤维投影关系** $\pi: X_{\rm adm} \twoheadrightarrow Y$，使物理演化沿该投影闭合到直接设计的低维任务规律 $G_L$：
