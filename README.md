@@ -15,6 +15,15 @@
 
 </div>
 
+> [!IMPORTANT]
+> **Revision notice · 1 January 2027**
+>
+> This page describes [v1.0.0](https://doi.org/10.5281/zenodo.25733642). Work on v1.0.1 is ongoing. Please apply these corrections when interpreting or citing the results below.
+>
+> - The exact surplus formula applies to the bull graph and extensions covered by the module replacement theorem. It does not hold for arbitrary crossing systems.
+> - The 231 static tests passed an absolute gap threshold of 0.01 on a unit budget. A guarantee of 1% relative to the optimum does not follow.
+> - We withdraw the 99.8× speedup claim. The [original benchmark](experiments/direct_construct/direct_switching_l3.csv) compared 12 SPLU requests with 48 direct-method requests.
+
 ---
 
 > **Question:** *Can we design complex systems without ever constructing their full state spaces?*
